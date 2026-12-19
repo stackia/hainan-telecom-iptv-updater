@@ -132,12 +132,31 @@ def publish(cfg, payload):
     }
     if remote is None:
         if api("GET", "git/ref/heads/epg", missing=True) is None:
-            main = api("GET", "git/ref/heads/main")
+            # Create the ref last. No snapshot of main or temporary empty
+            # branch should ever be visible to the public mirror.
+            blob = api(
+                "POST",
+                "git/blobs",
+                json={"content": body["content"], "encoding": "base64"},
+            )
+            entry = {
+                "path": EPG,
+                "mode": "100644",
+                "type": "blob",
+                "sha": blob["sha"],
+            }
+            tree = api("POST", "git/trees", json={"tree": [entry]})
+            commit = api(
+                "POST",
+                "git/commits",
+                json={"message": body["message"], "tree": tree["sha"], "parents": []},
+            )
             api(
                 "POST",
                 "git/refs",
-                json={"ref": "refs/heads/epg", "sha": main["object"]["sha"]},
+                json={"ref": "refs/heads/epg", "sha": commit["sha"]},
             )
+            return commit["sha"]
     else:
         # Git blob ID for unchanged-content detection.
         sha = hashlib.sha1(

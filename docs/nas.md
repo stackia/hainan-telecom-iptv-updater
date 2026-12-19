@@ -12,7 +12,7 @@ docker compose exec iptv cat /data/admin-password
 3. 访问 `http://NAS地址:8787`，用上条命令输出的密码登录。进入「设置」，填入自己的 Authenticator 和 IPTV 六位密码，确认 rtp2httpd 代理能从 NAS 访问。
 4. 点击「使用当前服务的 epg.xml.gz」，确认播放器能访问该地址。保留 GitHub 同步开启。保存后点「立即运行」。
 5. 完成后在概览复制专属订阅到 rtp2httpd 的 external-m3u。该链接含有访问密钥，不要分享。节目单地址为 `http://NAS地址:8787/epg.xml.gz`。
-6. 如需上传，创建仅针对目标仓库、具有 Contents 读写权限的 GitHub 细粒度 PAT。在「凭据与发布」保存该 PAT 并开启自动提交。此 PAT 同时用于从 GitHub 读取公共 M3U。点击运行记录可查看读取时的配额，如有到期时间也会显示。首次运行会从 main 创建 epg 分支，只提交根目录的 epg.xml.gz。默认每天北京时间 06:45、18:45 运行。
+6. 如需上传，创建仅针对目标仓库、具有 Contents 读写权限的 GitHub 细粒度 PAT。在「凭据与发布」保存该 PAT 并开启自动提交。此 PAT 同时用于从 GitHub 读取公共 M3U。点击运行记录可查看读取时的配额，如有到期时间也会显示。发布只写入 epg 分支的 epg.xml.gz。分支不存在时会自动创建，只含该文件。默认每天北京时间 06:45、18:45 运行。
 
 压缩包不含个人凭据。请保护 NAS 的数据卷、日志和备份。替换镜像后在同一目录用 `docker compose up -d --no-build --force-recreate` 更新，保留原数据卷。
 

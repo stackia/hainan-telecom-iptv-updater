@@ -33,21 +33,45 @@ class GitHub(unittest.TestCase):
         req.side_effect = [
             response(404),
             response(404),
-            response(object={"sha": "base"}),
+            response(201, sha="guide"),
+            response(201, sha="tree"),
+            response(201, sha="head"),
             response(201),
-            response(201, commit={"sha": "head"}),
         ]
         self.assertEqual(publish(CFG, DATA), "head")
         calls = req.call_args_list
+        self.assertEqual([x.args[0] for x in calls], ["GET"] * 2 + ["POST"] * 4)
         self.assertEqual(
-            calls[3].kwargs["json"], {"ref": "refs/heads/epg", "sha": "base"}
+            [c.args[1].split(CFG.repo + "/")[1] for c in calls],
+            [
+                "contents/epg.xml.gz",
+                "git/ref/heads/epg",
+                "git/blobs",
+                "git/trees",
+                "git/commits",
+                "git/refs",
+            ],
         )
+        self.assertEqual(calls[2].kwargs["json"]["encoding"], "base64")
+        self.assertEqual(base64.b64decode(calls[2].kwargs["json"]["content"]), DATA)
         self.assertEqual(
-            [x.args[0] for x in calls], ["GET", "GET", "GET", "POST", "PUT"]
+            calls[3].kwargs["json"],
+            {
+                "tree": [
+                    {
+                        "path": "epg.xml.gz",
+                        "type": "blob",
+                        "mode": "100644",
+                        "sha": "guide",
+                    }
+                ]
+            },
         )
-        self.assertTrue(calls[-1].args[1].endswith("/contents/epg.xml.gz"))
-        self.assertEqual(calls[-1].kwargs["json"]["branch"], "epg")
-        self.assertEqual(base64.b64decode(calls[-1].kwargs["json"]["content"]), DATA)
+        self.assertEqual(calls[4].kwargs["json"]["tree"], "tree")
+        self.assertEqual(calls[4].kwargs["json"]["parents"], [])
+        self.assertEqual(
+            calls[5].kwargs["json"], {"ref": "refs/heads/epg", "sha": "head"}
+        )
         self.assertTrue(all(not c.kwargs["allow_redirects"] for c in calls))
         self.assertTrue(
             all(
@@ -55,6 +79,18 @@ class GitHub(unittest.TestCase):
                 for c in calls
             )
         )
+
+    @patch("requests.request")
+    def test_update_only_writes_the_guide_on_epg(self, req):
+        req.side_effect = [response(sha="old"), response(commit={"sha": "new"})]
+        self.assertEqual(publish(CFG, DATA), "new")
+        req_get, req_put = req.call_args_list
+        self.assertEqual(req_get.kwargs["params"], {"ref": "epg"})
+        self.assertEqual(req_put.args[0], "PUT")
+        self.assertTrue(req_put.args[1].endswith("/contents/epg.xml.gz"))
+        self.assertEqual(req_put.kwargs["json"]["branch"], "epg")
+        self.assertEqual(req_put.kwargs["json"]["sha"], "old")
+        self.assertEqual(base64.b64decode(req_put.kwargs["json"]["content"]), DATA)
 
     @patch("requests.request")
     def test_github_update_preserves_conflict(self, req):

@@ -51,7 +51,7 @@ docker compose exec iptv cat /data/admin-password
 
 在 GitHub 创建[细粒度个人访问令牌](https://github.com/settings/personal-access-tokens/new)，只选择目标仓库，将 **Contents** 设为 **Read and write**。使用专用 PAT，勿把开发机的 SSH 私钥、通用 GitHub Token 或 `.git` 目录带入容器。
 
-在管理台设置中确认仓库名，填入专用 PAT，勾选「自动提交 EPG 到 GitHub」，保存后运行一次。首次发布会从 `main` 创建 `epg` 分支，应用只对根目录的 `epg.xml.gz` 调用 [GitHub 文件写入接口](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)。PAT 的写权限覆盖所选仓库，单文件范围由应用代码限定。文件内容未变时跳过，远端冲突时停止，发布失败不删除 NAS 已生成的文件。
+在管理台设置中确认仓库名，填入专用 PAT，勾选「自动提交 EPG 到 GitHub」，保存后运行一次。如果 `epg` 分支不存在，首次发布会创建一个只含 `epg.xml.gz` 的独立分支，不继承 `main` 的文件。此后只对根目录的 `epg.xml.gz` 调用 [GitHub 文件写入接口](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)。PAT 的写权限覆盖所选仓库，单文件范围由应用代码限定。文件内容未变时跳过，远端冲突时停止，发布失败不删除 NAS 已生成的文件。
 
 GitHub 的 EPG 直链为 `https://raw.githubusercontent.com/stackia/hainan-telecom-iptv-updater/epg/epg.xml.gz`。其他仓库请替换用户名和仓库名。本仓库的公共 M3U 通过 Gitee 的 `raw/epg/epg.xml.gz` 读取同一文件。镜像需要同步 `main` 和 `epg` 两个分支。
 

@@ -6,7 +6,7 @@
 
 - 专网通过机顶盒会话读取 `frame80/channel/ztedatajsp/prevueList.jsp`。检查 `channelID`、`currDate`，读取 `channelPrevueList` 内的节目名称和时间。
 - [海南广播电视总台节目单](https://newapp.hnntv.cn/programme.html) 提供海南卫视、三沙卫视、海南自贸、海南新闻、海南社会与法、海南文旅和海南少儿的台方排期。只取日期、频道、起止时间和名称。
-- 公网 A 沿用公共播放列表的 [myepg](https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz)，公网 B 使用 [Fanmingming](https://raw.githubusercontent.com/fanmingming/live/main/e.xml)，公网 C 使用 [taksssss 提供的 EPG.PW 中国区镜像](https://gitee.com/taksssss/tv/raw/main/epg/epgpw_cn.xml.gz)。三个地址都支持 XMLTV 和 gzip，任一项留空即可停用。单个源失败会显示提醒，其余来源继续参与。
+- 公网 A 使用原播放列表曾引用的 [myepg](https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz)，公网 B 使用 [Fanmingming](https://raw.githubusercontent.com/fanmingming/live/main/e.xml)，公网 C 使用 [taksssss 提供的 EPG.PW 中国区镜像](https://gitee.com/taksssss/tv/raw/main/epg/epgpw_cn.xml.gz)。三个地址都支持 XMLTV 和 gzip，任一项留空即可停用。单个源失败会显示提醒，其余来源继续参与。
 - 公网 XMLTV 下载不携带 GitHub PAT。使用 GitHub Raw 是因为同一数据在 NAS 上通过原站域名多次超时。EPG.PW 原站的样本标注 +0000，同批镜像表标注 +0800。按各自时区转换后，前者在当天有 158 个原始候选与参考表冲突，后者为 45 个。选用镜像，仍逐条读取时区。
 
 先通过组播地址匹配，地址重复时优先用与 M3U 名称一致或等价的专网频道。新发现的名称差异显示在管理台，不自动改公共文件。未知台名不从其他频道借专网节目。
@@ -44,7 +44,7 @@
 | myepg + Fanmingming + 51zmt | 125 | 122 | 1,187 |
 | myepg + Fanmingming + EPG.PW 镜像 | 125 | 123 | 1,209 |
 
-单独看专网，当天有 116 个频道能取到有效节目，其中 103 个达到 23 小时。开发机上也测试了 112114，搭配 myepg 时覆盖 124 个频道，其中 118 个达到 23 小时，NAS 直连该站超时。其 Gitee 镜像样本只有前一天的数据。公共 M3U 内的台标和 EPG 原地址均保留。
+单独看专网，当天有 116 个频道能取到有效节目，其中 103 个达到 23 小时。开发机上也测试了 112114，搭配 myepg 时覆盖 124 个频道，其中 118 个达到 23 小时，NAS 直连该站超时。其 Gitee 镜像样本只有前一天的数据。公共 M3U 现在引用 Gitee 上的合并结果，采集器仍直接读取上游节目源。
 
 | 频道 | 观察 | 处理 |
 | --- | --- | --- |

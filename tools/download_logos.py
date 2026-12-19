@@ -3,7 +3,7 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -11,6 +11,21 @@ from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "https://upload.112114.xyz/logo/"
+MIRROR = "https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/"
+
+
+def upstream_urls(source):
+    """Use the original filename for both the legacy and mirrored references."""
+    urls = set()
+    for link in re.findall(r'tvg-logo="([^"]+)"', source):
+        for prefix in (PREFIX, MIRROR):
+            if not link.startswith(prefix):
+                continue
+            name = unquote(link[len(prefix) :])
+            if Path(name).name != name or not name.endswith(".png"):
+                raise ValueError(name)
+            urls.add(PREFIX + quote(name, safe="+"))
+    return sorted(urls)
 
 
 def download(url):
@@ -43,9 +58,7 @@ def download(url):
 
 if __name__ == "__main__":
     source = (ROOT / "海南电信 IPTV.m3u8").read_text(encoding="utf-8")
-    urls = sorted(
-        {u for u in re.findall(r'tvg-logo="([^"]+)"', source) if u.startswith(PREFIX)}
-    )
+    urls = upstream_urls(source)
     (ROOT / "logo").mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         tasks = {url: pool.submit(download, url) for url in urls}
