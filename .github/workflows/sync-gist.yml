@@ -1,0 +1,38 @@
+name: Sync legacy Gist
+
+# The playlist in this repository is the source of truth. Existing users
+# still subscribe to the old Gist, so mirror its content there on every push.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs never overlap, and a queued run is replaced by a newer one. Each run
+# reads the current tip of main, so an older commit can never win.
+concurrency:
+  group: sync-legacy-gist
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Copy playlist to Gist
+        env:
+          GIST_ID: 9dba21f67df6cd3226d4776960ee289b
+          GIST_OWNER: stackia
+          GIST_FILE: 海南电信 IPTV.m3u8
+          SOURCE_FILE: 海南电信 IPTV.m3u8
+          GIST_TOKEN: ${{ secrets.LEGACY_GIST_TOKEN }}
+        run: |
+          echo "Syncing main at $(git rev-parse HEAD)"
+          python3 .github/scripts/sync_gist.py
