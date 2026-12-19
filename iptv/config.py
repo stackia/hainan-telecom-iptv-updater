@@ -37,6 +37,8 @@ def write(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         temp = Path(f.name)
         try:
+            # Some NAS filesystems add owner execute permission on creation.
+            os.fchmod(f.fileno(), 0o600)
             f.write(data)
             f.flush()
             os.fsync(f.fileno())

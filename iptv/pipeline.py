@@ -162,7 +162,7 @@ def run(cfg, data, output, progress, warn, update):
         + [today + timedelta(days=i) for i in range(1, cfg.future + 1)]
     )
     progress("source", "读取公共 M3U")
-    source, origin = github.playlist(cfg, data, warn)
+    source, origin = github.playlist(cfg, data, warn, update)
     progress("playlist", "鉴权并读取专网频道")
     provider = Provider(cfg)
     try:

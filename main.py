@@ -24,6 +24,7 @@ def main():
     output = Path(os.getenv("IPTV_OUTPUT", ROOT / "web"))
     data.mkdir(parents=True, exist_ok=True)
     with (data / "pipeline.lock").open("a") as lock:
+        os.fchmod(lock.fileno(), 0o600)
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

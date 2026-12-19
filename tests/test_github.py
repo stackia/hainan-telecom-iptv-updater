@@ -2,13 +2,15 @@ import base64
 import hashlib
 import tempfile
 import unittest
+from dataclasses import replace
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
 
 from iptv.config import SOURCE, Problem, Settings
-from iptv.github import playlist, publish
+from iptv.github import playlist, publish, record_usage
 
 DATA = b"generated untracked EPG bytes"
 CFG = Settings(sync=True, publish=True, pat="github_pat_" + "x" * 32)
@@ -86,17 +88,61 @@ class GitHub(unittest.TestCase):
             req.call_args.args[0],
             f"https://raw.githubusercontent.com/{CFG.repo}/main/{SOURCE.name}",
         )
-        self.assertNotIn(CFG.pat, str(req.call_args_list))
+        self.assertEqual(
+            req.call_args_list[0].kwargs["headers"]["Authorization"],
+            "Bearer " + CFG.pat,
+        )
+        self.assertFalse(req.call_args_list[0].kwargs["allow_redirects"])
+        self.assertNotIn(CFG.pat, str(req.call_args))
+
+    @patch("requests.get")
+    def test_optional_authenticated_reads_and_redirect_isolation(self, req):
+        cfg = replace(CFG, pat="", publish=False)
+        req.side_effect = [
+            Mock(is_redirect=True, status_code=302),
+            Mock(content=SOURCE.read_bytes()),
+        ]
+        info = {}
+        with tempfile.TemporaryDirectory() as folder:
+            playlist(cfg, Path(folder), self.fail, info.update)
+        self.assertNotIn("Authorization", str(req.call_args_list))
+        self.assertTrue(info["via_raw"])
+        self.assertTrue(
+            req.call_args.args[0].startswith("https://raw.githubusercontent.com/")
+        )
+
+    @patch("iptv.github.now", return_value=datetime(2026, 12, 1, tzinfo=UTC))
+    def test_quota_and_expiry_warning(self, _now):
+        info = {}
+        warn = Mock()
+        headers = {
+            "X-RateLimit-Remaining": "4980",
+            "X-RateLimit-Limit": "5000",
+            "GitHub-Authentication-Token-Expiration": "2026-12-18 16:00:00 UTC",
+            "Authorization": CFG.pat,
+        }
+        record_usage(headers, info.update, warn)
+        self.assertEqual(
+            info,
+            {
+                "api_limit": 5000,
+                "api_remaining": 4980,
+                "pat_expires": "2026-12-19T00:00+08:00",
+            },
+        )
+        warn.assert_called_once()
 
     def test_source_of_truth_and_fallback(self):
         with tempfile.TemporaryDirectory() as folder, patch("requests.get") as req:
             data = Path(folder)
-            req.return_value = Mock(content=SOURCE.read_bytes())
+            req.return_value = Mock(content=SOURCE.read_bytes(), is_redirect=False)
             text, origin = playlist(CFG, data, self.fail)
             self.assertEqual(origin, "github")
             self.assertEqual(text, SOURCE.read_text())
             self.assertEqual(req.call_args.kwargs["params"]["ref"], "main")
-            self.assertNotIn(CFG.pat, str(req.call_args))
+            self.assertEqual(
+                req.call_args.kwargs["headers"]["Authorization"], "Bearer " + CFG.pat
+            )
             req.side_effect = requests.ConnectionError()
             warn = Mock()
             self.assertEqual(playlist(CFG, data, warn), (text, "cache"))

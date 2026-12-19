@@ -3,10 +3,11 @@
 import base64
 import hashlib
 import re
+from datetime import UTC, datetime, timedelta
 
 import requests
 
-from .config import EPG, SOURCE, Problem, write
+from .config import CST, EPG, SOURCE, Problem, now, write
 from .playlist import parse_m3u_entries
 
 
@@ -26,29 +27,59 @@ def validate_source(data):
     return text
 
 
-def playlist(cfg, data, warn):
+def record_usage(headers, update, warn):
+    """Expose quota and expiry, never copy full HTTP headers into job history."""
+    limit = headers.get("X-RateLimit-Limit", "")
+    remaining = headers.get("X-RateLimit-Remaining", "")
+    if limit.isdecimal() and remaining.isdecimal():
+        update(api_limit=int(limit), api_remaining=int(remaining))
+    expiry = headers.get("GitHub-Authentication-Token-Expiration")
+    if not expiry:
+        return
+    try:
+        timestamp = datetime.strptime(expiry, "%Y-%m-%d %H:%M:%S UTC")
+    except ValueError:
+        return
+    end = timestamp.replace(tzinfo=UTC).astimezone(CST)
+    update(pat_expires=end.isoformat(timespec="minutes"))
+    if end - now() < timedelta(days=30):
+        warn(f"GitHub PAT 将于 {end:%Y-%m-%d %H:%M} 到期，请及时更换")
+
+
+def playlist(cfg, data, warn, update=None):
     if not cfg.sync:
         return validate_source(SOURCE.read_bytes()), "local"
     cache = data / ("source-" + cfg.repo.replace("/", "--") + ".m3u8")
     try:
         try:
+            headers = {"Accept": "application/vnd.github.raw+json"}
+            if cfg.pat:
+                headers["Authorization"] = "Bearer " + cfg.pat
             resp = requests.get(
                 f"https://api.github.com/repos/{cfg.repo}/contents/{SOURCE.name}",
                 params={"ref": "main"},
-                headers={"Accept": "application/vnd.github.raw+json"},
+                headers=headers,
+                allow_redirects=False,
                 timeout=(6, 20),
             )
             resp.raise_for_status()
+            if resp.is_redirect:
+                raise requests.HTTPError(response=resp)
+            if update:
+                record_usage(resp.headers, update, warn)
         except requests.RequestException as exc:
-            # Anonymous Contents API limits are shared by the entire NAT.
-            # Keep reads independent from the dedicated write credential.
+            # Never forward the API credential to a CDN or redirect target.
             if exc.response is not None and exc.response.status_code == 404:
                 raise
+            if cfg.pat and exc.response is not None and exc.response.status_code == 401:
+                warn("GitHub PAT 已失效，尝试匿名读取公共 M3U，请更新凭据")
             resp = requests.get(
                 f"https://raw.githubusercontent.com/{cfg.repo}/main/{SOURCE.name}",
                 timeout=(6, 20),
             )
             resp.raise_for_status()
+            if update:
+                update(via_raw=True)
         text = validate_source(resp.content)
         write(cache, resp.content)
         return text, "github"

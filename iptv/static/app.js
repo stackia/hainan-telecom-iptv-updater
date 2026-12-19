@@ -365,9 +365,21 @@ $("history").onclick = (e) => {
   const btn = e.target.closest("[data-index]");
   if (!btn) return;
   const r = state.history[btn.dataset.index];
+  const github = [
+    r.via_raw ? "本轮通过 GitHub Raw 读取" : "",
+    r.api_limit
+      ? `同步时 GitHub API 剩余　${fmt(r.api_remaining)} / ${fmt(r.api_limit)}`
+      : "",
+    r.pat_expires
+      ? `PAT 到期时间　${r.pat_expires.slice(0, 16).replace("T", " ")}（北京时间）`
+      : "",
+  ]
+    .filter(Boolean)
+    .map((line) => `<p>${esc(line)}</p>`)
+    .join("");
   modal(
     "运行详情",
-    `<p>${dateTime(r.started)} → ${dateTime(r.finished)} · ${trigger[r.trigger]}触发</p><p>${badge(r.status)}　${esc(r.message)}</p><p>最后阶段　${steps[r.stage] || "准备"}</p><p>公共 M3U　${{ github: "GitHub main", local: "本地", cache: "缓存", bundled: "镜像内置" }[r.origin] || "—"}</p><p>历史缓存　${fmt(r.cache_hits)} 组 · 补回 ${fmt(r.restored)} 条</p><p>发布结果　${pubLabel(r)}</p>${r.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}`,
+    `<p>${dateTime(r.started)} → ${dateTime(r.finished)} · ${trigger[r.trigger]}触发</p><p>${badge(r.status)}　${esc(r.message)}</p><p>最后阶段　${steps[r.stage] || "准备"}</p><p>公共 M3U　${{ github: "GitHub main", local: "本地", cache: "缓存", bundled: "镜像内置" }[r.origin] || "—"}</p>${github}<p>历史缓存　${fmt(r.cache_hits)} 组 · 补回 ${fmt(r.restored)} 条</p><p>发布结果　${pubLabel(r)}</p>${r.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}`,
   );
 };
 function showChart() {
