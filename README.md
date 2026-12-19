@@ -1,88 +1,104 @@
 # 海南电信 IPTV
 
-[订阅公共 M3U](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/%E6%B5%B7%E5%8D%97%E7%94%B5%E4%BF%A1%20IPTV.m3u8) · [下载节目单](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/epg/epg.xml.gz) · [源文件](海南电信%20IPTV.m3u8) · [EPG 选源与实测](docs/epg.md)
+[订阅公共 M3U](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/%E6%B5%B7%E5%8D%97%E7%94%B5%E4%BF%A1%20IPTV.m3u8) · [下载节目单](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/epg/epg.xml.gz) · [播放演示](https://github.com/user-attachments/assets/a8c9c60f-ebc3-49a8-b374-f579f8e34d92)
 
-公共播放列表供海南电信 IPTV 组播网络使用。搭配 [rtp2httpd](https://github.com/stackia/rtp2httpd) 和自己的机顶盒凭据，可以生成带快速换台和回看参数的专属播放列表。NAS 管理台负责定时采集、频道对比、节目单合并和可选的 GitHub 发布。
+海南电信 IPTV 组播频道列表，配合 [rtp2httpd](https://github.com/stackia/rtp2httpd) 使用。
 
-公共 M3U 使用 Gitee 镜像中的节目单和台标。播放器需要支持 HTTP 跳转。Gitee 会拦截带有站外 Referer 的图片请求，部分网页播放器可能无法显示台标。分享时请使用上面的订阅链接，跳转后的带签名地址会过期。
+- **公共 M3U**：适用于所有海南电信 IPTV 用户，含频道、台标和合并后的节目单（EPG）。
+- **NAS 管理台**：填入自己机顶盒的凭据后，定时生成带回看参数的专属 M3U，并合并多个来源的节目单。
 
-![管理台的运行概览](docs/dashboard.png)
+## 使用公共 M3U
 
-## 文件归属
+把上面的订阅链接填进播放器或 rtp2httpd 即可。注意：
 
-| 文件 | 谁维护 | 更新方式 |
-| --- | --- | --- |
-| `main` 分支的 `海南电信 IPTV.m3u8` | 开发机 | 手工编辑、提交和推送。NAS 默认每轮从 GitHub 读取 |
-| `logo/*.png` | 开发机 | [台标维护](docs/logos.md)，公共列表通过 Gitee 的 `raw/main/logo/` 引用 |
-| `/data/web/hainan-telecom-iptv.m3u` | NAS | 带本户 RTSP 回看参数。仅供本人使用，勿提交 |
-| `/data/web/epg.xml.gz` | NAS | 合并后的 XMLTV，可在内网直接下载。开启发布后同步到 `epg` 分支 |
+- 订阅链接会跳转到带签名的地址，播放器需要支持 HTTP 跳转。分享时请用上面的原始链接，跳转后的地址会过期。
+- 台标和节目单托管在 Gitee。Gitee 会拦截带站外 Referer 的图片请求，部分网页播放器可能显示不出台标。
 
-## NAS 安装
+## NAS 管理台
 
-需要 Docker Compose 和能访问 IPTV 专网的 rtp2httpd 反向代理。NAS 只需能访问代理、GitHub 和公网节目源，无需在容器里加入组播组。
+公共列表不含回看参数。如果需要回看，可以在 NAS 上部署管理台，它会：
 
-### 用离线包部署
+- 定时用机顶盒凭据登录 IPTV 平台，生成带回看参数的专属 M3U；
+- 对比公共列表与平台频道的差异；
+- 从专网、海南台官网和多个公网 XMLTV 源采集节目单，逐频道择优合并（规则见[节目单选源](docs/epg.md)）；
+- 可选：把合并后的节目单发布到 GitHub 仓库的 `epg` 分支。
 
-在开发机的仓库根目录运行 `./tools/build-images.sh`。默认构建两种平台，单独构建可指定 `amd64` 或 `arm64`。构建在本地完成，不依赖 CI 或镜像仓库发布。
+![管理台运行概览](docs/dashboard.png)
 
-在 NAS 上运行 `uname -m`。Intel 和 AMD 的 `x86_64` 选 `dist/amd64/`，`aarch64` 选 `dist/arm64/`。把对应目录内的镜像压缩包和 `compose.yaml` 一起复制到 NAS 的固定目录，在该目录执行以下命令。
+### 部署
+
+需要 Docker Compose，以及一个能访问 IPTV 专网的 rtp2httpd。管理台容器本身不需要加入组播组，只要能访问 rtp2httpd、GitHub 和公网节目源。
+
+有源码时直接构建启动：
 
 ```sh
-docker load -i hainan-iptv-linux-*.tar.gz
-docker compose up -d --no-build
-docker compose exec iptv cat /data/admin-password
+docker compose up -d --build
+docker compose exec iptv cat /data/admin-password   # 读取初始管理密码
 ```
 
-也可以在有源码的机器上直接运行 `docker compose up -d --build`，再用相同命令读取管理密码。默认监听 8787，容器以 UID 1000 运行。可用 `.env` 指定 `IPTV_BIND` 和 `IPTV_PORT`。只向受信内网开放，使用 HTTPS 反代时设置 `IPTV_HTTPS=1` 并从域名根路径访问。
+没有源码或 NAS 上不方便构建时，可以用离线镜像包，见 [NAS 离线安装](docs/nas.md)。
 
-飞牛用户可参考[同机 rtp2httpd 网络配置](docs/nas.md#飞牛-fnos-与同机-rtp2httpd)。
+服务默认监听 8787 端口，请只对受信任的内网开放。可在 `.env` 中用 `IPTV_BIND`、`IPTV_PORT` 修改监听地址和端口。通过 HTTPS 反向代理访问时设置 `IPTV_HTTPS=1`，并从域名根路径访问。
 
-### 第一次运行
+### 首次配置
 
-1. 打开 `http://NAS地址:8787`，使用上一步读取的随机管理密码登录。
-2. 进入「设置」。确认代理地址，默认是 `http://192.168.50.2:5140/app/rtp2httpd`。可直连 IPTV HTTP 服务时允许留空。填入机顶盒的十六进制 Authenticator 和六位 IPTV 密码，默认密码为 `123456`。[抓包过程参考](https://www.hyun.tech/archives/iptv)。
-3. 要让播放器从 NAS 读取合并后的 EPG，点「使用当前服务的 epg.xml.gz」，检查填入的地址能从播放器访问。留空时，开启发布会使用 GitHub 的 EPG 地址，未开启时沿用公共 M3U 的地址。
-4. 保存设置，在「运行概览」点「立即运行」。默认采集过去 7 天、当天和未来 2 天。首次约需数分钟，后续复用历史缓存。页面显示频道数、进度、来源占比和最近 30 次记录，点击状态查看详情。
-5. 同机部署时，建议让 rtp2httpd [从磁盘读取私有 M3U](docs/nas.md#从磁盘读取私有-m3u)。即使管理台容器停止，rtp2httpd 仍能从持久化目录加载上次生成的列表。跨机器使用时，在「专属 M3U」点「复制订阅」，将完整链接填入 rtp2httpd 的 `external-m3u`。[rtp2httpd 接入说明](https://github.com/stackia/rtp2httpd/blob/main/docs/guide/m3u-integration.md)
+1. 打开 `http://<NAS 地址>:8787`，用初始管理密码登录。
+2. 进入「设置」：
+   - 填写 rtp2httpd 的地址，如 `http://<rtp2httpd 地址>:5140`。管理台所在网络能直连 IPTV 专网时可以留空。
+   - 填入机顶盒的十六进制 Authenticator 和六位 IPTV 密码（默认 `123456`）。获取方法可参考[这篇抓包教程](https://www.hyun.tech/archives/iptv)。
+   - 想让播放器从 NAS 读取节目单，点「使用当前服务的 epg.xml.gz」，并确认播放器能访问该地址。
+3. 保存后在「运行概览」点「立即运行」。默认采集过去 7 天到未来 2 天的节目单，首次运行需要几分钟，之后会复用缓存。
+4. 把专属 M3U 接入 rtp2httpd：
+   - 同一台机器：让 rtp2httpd [直接读取磁盘上的 M3U 文件](docs/nas.md#从磁盘读取专属-m3u)，管理台停机时也不影响播放。
+   - 不同机器：在「专属 M3U」点「复制订阅」，填入 rtp2httpd 的 `external-m3u`。参见 [rtp2httpd 文档](https://github.com/stackia/rtp2httpd/blob/main/docs/guide/m3u-integration.md)。
 
-管理台使用北京时间的五段 Cron，默认 `45 6,18 * * *`，即每日 06:45 和 18:45。未设置凭据不会启动定时采集。手动执行和定时任务共享一个运行锁，运行中的配置更改下一轮生效。关闭定时任务后仍可手动执行。
+定时任务使用北京时间的五段 Cron 表达式，默认 `45 6,18 * * *`（每天 06:45 和 18:45）。未填写凭据时不会定时运行。
 
-### 可选的 GitHub EPG 发布
+### 发布节目单到 GitHub（可选）
 
-在 GitHub 创建[细粒度个人访问令牌](https://github.com/settings/personal-access-tokens/new)，只选择目标仓库，将 **Contents** 设为 **Read and write**。使用专用 PAT，勿把开发机的 SSH 私钥、通用 GitHub Token 或 `.git` 目录带入容器。
+1. 创建一个[细粒度个人访问令牌（PAT）](https://github.com/settings/personal-access-tokens/new)，只授权目标仓库，**Contents** 权限设为 **Read and write**。请为它单独创建令牌，不要复用其他凭据。
+2. 在管理台设置里确认仓库名，填入 PAT，勾选「自动提交 EPG 到 GitHub」，保存后运行一次。
 
-在管理台设置中确认仓库名，填入专用 PAT，勾选「自动提交 EPG 到 GitHub」，保存后运行一次。如果 `epg` 分支不存在，首次发布会创建一个只含 `epg.xml.gz` 的独立分支，不继承 `main` 的文件。此后只对根目录的 `epg.xml.gz` 调用 [GitHub 文件写入接口](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)。PAT 的写权限覆盖所选仓库，单文件范围由应用代码限定。文件内容未变时跳过，远端冲突时停止，发布失败不删除 NAS 已生成的文件。
+发布只会写入 `epg` 分支根目录的 `epg.xml.gz`。分支不存在时会自动创建一个只含该文件的独立分支。内容没变时跳过，遇到冲突时停止，发布失败不影响 NAS 上已生成的文件。
 
-GitHub 的 EPG 直链为 `https://raw.githubusercontent.com/stackia/hainan-telecom-iptv-updater/epg/epg.xml.gz`。其他仓库请替换用户名和仓库名。本仓库的公共 M3U 通过 Gitee 的 `raw/epg/epg.xml.gz` 读取同一文件。镜像需要同步 `main` 和 `epg` 两个分支。
+发布后的直链为 `https://raw.githubusercontent.com/<用户>/<仓库>/epg/epg.xml.gz`。配置了 PAT 后，从 GitHub 同步公共列表时也会用它来提高 API 配额。
 
-### 持久化与更新
+### 环境变量
 
-- Compose 使用命名卷 `iptv-data` 挂载到 `/data`。保持相同的项目名和目录，更新时重新导入镜像并运行 `docker compose up -d --no-build --force-recreate`。不要用 `down -v` 更新。
-- `config.json` 中的 UI 凭据以明文保存在数据卷内，文件权限为 0600。初始管理密码和订阅密钥也在该卷内。[修改管理台密码](docs/nas.md#修改管理台密码)后，管理密码文件仅保留带随机盐的 scrypt 哈希。请限制访问、妥善保护备份和反代访问日志。不要把整个数据卷作为静态网站。
-- 可通过容器环境传入 `AUTHENTICATOR`、`IPTV_PASSWORD` 和 `GITHUB_EPG_PAT`，优先于 UI 保存的值。页面只显示凭据状态。管理密码可用 `IPTV_ADMIN_PASSWORD` 覆盖，至少 12 个字符。
-- 订阅链接本身是密钥。泄露时在设置里更换，旧链接会失效。内网 `/epg.xml.gz` 和 `/healthz` 无需登录。
-- 查看日志用 `docker compose logs --tail 100 iptv`。若新旧列表至少保留 10 个原有回看地址，且本轮回看匹配率跌到 70% 以下，服务会保留旧列表并提示检查。单独更新 `main` 的 M3U 不需要重新构建，保持「每轮从 GitHub 同步」开启即可。已配置的 PAT 也用于读取 GitHub Contents API，管理台的运行详情显示同步时的剩余配额及可用的令牌到期时间。到期前 30 天内显示换证提醒。API 限流或连接失败时，匿名尝试同一仓库的 Raw 地址，令牌只发送到 api.github.com。无法读到有效源文件时使用已验证的缓存或内置副本并跳过发布。
+| 变量 | 说明 |
+| --- | --- |
+| `AUTHENTICATOR`、`IPTV_PASSWORD` | 机顶盒凭据，设置后优先于页面保存的值 |
+| `GITHUB_EPG_PAT` | 发布节目单用的 GitHub PAT |
+| `IPTV_ADMIN_PASSWORD` | 固定管理密码，至少 12 个字符 |
+| `IPTV_HTTPS` | 设为 `1` 时只通过 HTTPS 发送登录 Cookie |
+| `IPTV_INHERIT_PLAYLIST_ACL` | 设为 `1` 时生成专属 M3U 不重设权限，保留目录继承的 ACL，见[飞牛 fnOS](docs/nas.md#飞牛-fnos) |
+| `IPTV_DATA`、`IPTV_OUTPUT` | 数据目录和输出目录，容器内默认为 `/data` 和 `/data/web` |
 
-## 开发机
+### 数据与安全
+
+- 所有数据保存在命名卷 `iptv-data`（挂载到 `/data`）。在同一目录下重新构建（`docker compose up -d --build`）或导入新镜像后重建容器即可更新，数据会保留。不要用 `docker compose down -v`，它会删除数据卷。
+- 数据卷里有明文保存的 IPTV 凭据、PAT 和订阅密钥。请限制访问，妥善保护备份。
+- 修改管理密码见 [NAS 离线安装](docs/nas.md#修改管理台密码)。
+- 专属 M3U 的订阅链接本身就是密钥，泄露后可在设置里更换，旧链接随即失效。`/epg.xml.gz` 和 `/healthz` 无需登录。
+- 若某次运行的回看匹配率明显下降（低于 70%），服务会保留上一版专属 M3U 并在页面提示。
+- 查看日志：`docker compose logs --tail 100 iptv`。
+
+## 开发
 
 ```sh
 uv sync --locked
-uv run main.py --serve                 # 本地管理台 127.0.0.1:8787
-uv run main.py                         # 单次运行，也兼容原本的 run.sh
-uv run tools/download_logos.py         # 校验台标链接，仅从本地 HEAD 恢复缺图
-uv run python -m unittest discover -s tests
-uv run ruff check .
+uv run main.py --serve                       # 本地管理台，http://127.0.0.1:8787
+uv run main.py                               # 单次运行
+uv run python -m unittest discover -s tests  # 测试
+uv run ruff check .                          # 代码检查
 ```
 
-本地默认读工作区 M3U，配置在 `data/`，输出在 `web/`。可用 `IPTV_DATA` 和 `IPTV_OUTPUT` 覆盖。不要在服务运行时对同一数据目录另开单次任务。用 UI 触发即可。旧版脚本留下的 `web/raw-response.html`、`web/channels.json` 和 `iptv.json` 可能含有敏感信息，新服务不会对外提供这些文件。
+本地运行时读取仓库里的 `海南电信 IPTV.m3u8`，数据保存在 `data/`，输出到 `web/`。同一数据目录同一时间只能运行一个实例。
 
-维护公共文件时先确认没有私有地址或鉴权参数，再从开发机提交。
+`main` 分支的 `海南电信 IPTV.m3u8` 是公共列表的源文件，NAS 默认每轮从 GitHub 同步它，修改后不需要重新构建镜像。提交前请确认没有混入私有地址或鉴权参数。台标维护见[台标规范](docs/logos.md)。
 
-```sh
-git add -- '海南电信 IPTV.m3u8'
-git diff --cached -- '海南电信 IPTV.m3u8'
-git commit -m 'Update Hainan Telecom channel list' -- '海南电信 IPTV.m3u8'
-git push origin main
-```
+## 文档
 
-[播放演示](https://github.com/user-attachments/assets/a8c9c60f-ebc3-49a8-b374-f579f8e34d92)
+- [NAS 离线安装](docs/nas.md)：离线镜像包、修改密码、飞牛 fnOS、从磁盘读取专属 M3U
+- [节目单选源](docs/epg.md)：数据来源、频道匹配和评分规则
+- [台标规范](docs/logos.md)：文件命名、尺寸和更新步骤
