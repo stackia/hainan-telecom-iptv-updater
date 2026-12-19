@@ -142,6 +142,29 @@ class Management(unittest.TestCase):
         self.assertEqual(anonymous.get("/data/admin-password").status_code, 404)
         self.assertEqual(anonymous.get("/static/../config.json").status_code, 404)
 
+    def test_inherited_acl_survives_replace_but_secrets_stay_private(self):
+        path = self.runner.output / M3U
+        write(path, b"old")
+        with (
+            patch.dict(os.environ, {"IPTV_INHERIT_PLAYLIST_ACL": "1"}),
+            patch("iptv.config.os.fchmod", wraps=os.fchmod) as chmod,
+        ):
+            with path.open("rb") as reader:
+                write(path, b"new", inherit_acl=True)
+                self.assertEqual(reader.read(), b"old")
+            self.assertEqual(path.read_bytes(), b"new")
+            chmod.assert_not_called()
+            write(self.data / "playlist-key", b"secret")
+            self.assertEqual(chmod.call_count, 1)
+            self.assertEqual(chmod.call_args.args[1], 0o600)
+        with (
+            patch.object(Path, "replace", side_effect=OSError),
+            self.assertRaises(OSError),
+        ):
+            write(path, b"incomplete", inherit_acl=True)
+        self.assertEqual(path.read_bytes(), b"new")
+        self.assertEqual(list(path.parent.iterdir()), [path])
+
     def test_cron_uses_cst_and_single_flight(self):
         self.assertIsNone(self.runner.due)
         before = datetime(2026, 12, 20, 6, 44, tzinfo=CST)

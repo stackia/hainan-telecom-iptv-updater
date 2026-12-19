@@ -1,5 +1,6 @@
 import gzip
 import json
+import os
 import tempfile
 import unittest
 from collections import defaultdict
@@ -142,6 +143,30 @@ class Pipeline(unittest.TestCase):
             self.assertNotIn(word, xml)
         self.assertNotIn(AUTH, json.dumps(self.info))
         self.assertEqual(self.info["publication"], "abcdef")
+
+    @patch("iptv.github.publish")
+    def test_only_playlist_can_inherit_nas_permissions(self, publish):
+        # chmod(0600) on fnOS discards a directory's inherited ACL.
+        with (
+            patch.dict(os.environ, {"IPTV_INHERIT_PLAYLIST_ACL": "1"}),
+            patch("iptv.pipeline.write", wraps=pipeline.write) as writer,
+        ):
+            self.execute()
+        playlist, guide = writer.call_args_list
+        self.assertEqual(playlist.args[0], self.output / M3U)
+        self.assertEqual(playlist.kwargs, {"inherit_acl": True})
+        self.assertEqual(guide.args[0], self.output / EPG)
+        self.assertFalse(guide.kwargs.get("inherit_acl"))
+
+    @patch("iptv.github.publish")
+    def test_playlist_keeps_permissions_private_by_default(self, publish):
+        with (
+            patch.dict(os.environ, {"IPTV_INHERIT_PLAYLIST_ACL": ""}),
+            patch("iptv.pipeline.write", wraps=pipeline.write) as writer,
+        ):
+            self.execute()
+        self.assertFalse(writer.call_args_list[0].kwargs["inherit_acl"])
+        self.assertEqual((self.output / M3U).stat().st_mode & 0o777, 0o600)
 
     @patch("iptv.github.publish")
     def test_empty_guide_cannot_replace_existing_output(self, publish):

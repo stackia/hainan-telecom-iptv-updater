@@ -1,6 +1,7 @@
 """One pipeline run. Cache only programme data, never STB sessions or responses."""
 
 import gzip
+import os
 import re
 import time
 import zlib
@@ -188,7 +189,11 @@ def run(cfg, data, output, progress, warn, update):
             raise Problem("未匹配到有效回看地址或 EPG 频道，保留原文件")
         if (output / M3U).exists():
             check_replay_drop((output / M3U).read_text(encoding="utf-8"), private)
-        write(output / M3U, private.encode())
+        write(
+            output / M3U,
+            private.encode(),
+            inherit_acl=os.getenv("IPTV_INHERIT_PLAYLIST_ACL") == "1",
+        )
         update(playlist_at=now().isoformat(timespec="seconds"))
         candidates = defaultdict(dict)
         progress("private", "正在读取专网节目单")

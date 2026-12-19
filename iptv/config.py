@@ -31,14 +31,16 @@ def now():
     return datetime.now(CST)
 
 
-def write(path, data):
+def write(path, data, *, inherit_acl=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         temp = Path(f.name)
         try:
-            # Some NAS filesystems add owner execute permission on creation.
-            os.fchmod(f.fileno(), 0o600)
+            # NamedTemporaryFile requests 0600. On fnOS an additional chmod
+            # removes inherited app permissions, even for the same mode.
+            if not inherit_acl:
+                os.fchmod(f.fileno(), 0o600)
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
