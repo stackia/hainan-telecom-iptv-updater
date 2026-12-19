@@ -43,7 +43,7 @@ docker compose exec iptv cat /data/admin-password
 2. 进入「设置」。确认代理地址，默认是 `http://192.168.50.2:5140/app/rtp2httpd`。可直连 IPTV HTTP 服务时允许留空。填入机顶盒的十六进制 Authenticator 和六位 IPTV 密码，默认密码为 `123456`。[抓包过程参考](https://www.hyun.tech/archives/iptv)。
 3. 要让播放器从 NAS 读取合并后的 EPG，点「使用当前服务的 epg.xml.gz」，检查填入的地址能从播放器访问。留空时，开启发布会使用 GitHub 的 EPG 地址，未开启时沿用公共 M3U 的地址。
 4. 保存设置，在「运行概览」点「立即运行」。默认采集过去 7 天、当天和未来 2 天。首次约需数分钟，后续复用历史缓存。页面显示频道数、进度、来源占比和最近 30 次记录，点击状态查看详情。
-5. 在「专属 M3U」点「复制订阅」，将完整链接填入 rtp2httpd 的 `external-m3u`，可设置 `external-m3u-update-interval = 3600`。同机也能通过共享只读的输出目录使用 `file://`。[rtp2httpd 接入说明](https://github.com/stackia/rtp2httpd/blob/main/docs/guide/m3u-integration.md)
+5. 同机部署时，建议让 rtp2httpd [从磁盘读取私有 M3U](docs/nas.md#从磁盘读取私有-m3u)。即使管理台容器停止，rtp2httpd 仍能从持久化目录加载上次生成的列表。跨机器使用时，在「专属 M3U」点「复制订阅」，将完整链接填入 rtp2httpd 的 `external-m3u`。[rtp2httpd 接入说明](https://github.com/stackia/rtp2httpd/blob/main/docs/guide/m3u-integration.md)
 
 管理台使用北京时间的五段 Cron，默认 `45 6,18 * * *`，即每日 06:45 和 18:45。未设置凭据不会启动定时采集。手动执行和定时任务共享一个运行锁，运行中的配置更改下一轮生效。关闭定时任务后仍可手动执行。
 
