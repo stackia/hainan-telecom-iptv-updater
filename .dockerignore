@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!main.py
+!iptv
+!iptv/**
+**/__pycache__
+**/*.pyc
+!海南电信 IPTV.m3u8

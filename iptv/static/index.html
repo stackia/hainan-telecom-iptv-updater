@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>海南电信 IPTV · 管理台</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <section id="login" hidden>
+      <form id="access" class="panel">
+        <img src="/static/mark.svg" width="50" alt="" />
+        <h1>海南电信 IPTV</h1>
+        <p>登录管理台，管理频道、回看与节目单。</p>
+        <label
+          >管理密码<input
+            type="password"
+            id="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <button class="primary">登录</button>
+        <p role="alert" id="loginError"></p>
+        <details>
+          <summary>首次登录</summary>
+          <p>在 NAS 的项目目录运行</p>
+          <code>docker compose exec iptv cat /data/admin-password</code>
+          <p>已设置 IPTV_ADMIN_PASSWORD 时，请用该密码。</p>
+        </details>
+      </form>
+    </section>
+    <div id="app" hidden>
+      <header>
+        <div class="shell top">
+          <a href="#home" class="brand"
+            ><img src="/static/mark.svg" width="34" alt="" />海南电信
+            <strong>IPTV</strong></a
+          >
+          <nav>
+            <a href="#home" data-icon="home">运行概览</a>
+            <a href="#channels" data-icon="list">频道对比</a>
+            <a href="#guide" data-icon="guide">节目单</a>
+            <a href="#settings" data-icon="settings">设置</a>
+          </nav>
+          <div class="right">
+            <span id="connection">已连接</span
+            ><button
+              class="plain"
+              id="logout"
+              data-icon="exit"
+              title="退出登录"
+              aria-label="退出登录"
+            ></button>
+          </div>
+        </div>
+      </header>
+      <main class="shell">
+        <div class="title">
+          <div>
+            <h1 id="title"></h1>
+            <p id="hint"></p>
+          </div>
+          <button id="run" class="primary" data-icon="run">立即运行</button>
+        </div>
+        <div class="notice" id="notice" hidden></div>
+        <section id="home" hidden>
+          <div id="metrics"></div>
+          <div class="dashboard">
+            <article class="panel" id="chart"></article>
+            <article class="panel" id="job"></article>
+          </div>
+          <article class="panel" id="outputs">
+            <div class="artifact">
+              <div class="file" data-icon="file"></div>
+              <div>
+                <h3>专属 M3U <small>私有</small></h3>
+                <p id="m3uInfo"></p>
+              </div>
+              <div class="actions">
+                <button id="copy" data-icon="link">复制订阅</button
+                ><a
+                  class="button"
+                  id="m3uDownload"
+                  href="/api/playlist"
+                  data-icon="download"
+                  title="下载专属 M3U"
+                  aria-label="下载专属 M3U"
+                ></a>
+              </div>
+            </div>
+            <div class="artifact">
+              <div class="file green" data-icon="guide"></div>
+              <div>
+                <h3>epg.xml.gz <small>XMLTV</small></h3>
+                <p id="epgInfo"></p>
+              </div>
+              <div class="actions">
+                <button id="copyGuide" data-icon="link">复制地址</button
+                ><a
+                  class="button"
+                  id="epgDownload"
+                  href="/epg.xml.gz"
+                  data-icon="download"
+                  title="下载节目单"
+                  aria-label="下载节目单"
+                ></a>
+              </div>
+            </div>
+          </article>
+          <article class="panel tablePanel">
+            <div class="sectionTitle">
+              <h2>运行记录</h2>
+              <span>保留最近 30 次</span>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>开始时间</th>
+                    <th>触发方式</th>
+                    <th>耗时</th>
+                    <th>回看</th>
+                    <th>节目总数</th>
+                    <th>GitHub 发布</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody id="history"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="channels" class="panel tablePanel" hidden>
+          <div class="toolbar">
+            <div class="tabs" id="filters"></div>
+            <input
+              type="search"
+              id="find"
+              placeholder="搜索频道或组播地址"
+              aria-label="搜索频道或组播地址"
+            />
+          </div>
+          <div class="subline">
+            <span id="rowCount"></span
+            ><label class="inline"
+              ><input
+                type="checkbox"
+                id="hidePlaceholders"
+                checked
+              />隐藏占位频道</label
+            >
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>公共 M3U</th>
+                  <th>专网名称</th>
+                  <th>专网台号</th>
+                  <th>组播地址</th>
+                  <th>对比结果</th>
+                </tr>
+              </thead>
+              <tbody id="diff"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="guide" hidden>
+          <article class="panel tablePanel">
+            <div class="toolbar">
+              <select id="day" aria-label="节目日期"></select>
+              <select id="source" aria-label="主要来源">
+                <option value="">全部来源</option>
+                <option value="private">专网</option>
+                <option value="official">海南台官方</option>
+                <option value="public">公网 A</option>
+                <option value="backup">公网 B</option>
+                <option value="cache">上次结果</option>
+                <option value="missing">无节目</option>
+                <option value="weak">覆盖不足 23 小时</option>
+              </select>
+              <input
+                type="search"
+                id="findTV"
+                placeholder="搜索频道"
+                aria-label="搜索节目单频道"
+              />
+            </div>
+            <div class="subline">
+              <span id="guideCount"></span
+              ><button id="rules" class="text">选源规则</button>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>频道</th>
+                    <th>主要来源</th>
+                    <th>节目数</th>
+                    <th>全天覆盖</th>
+                    <th>最长空档</th>
+                    <th>补入节目</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="quality"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="settings" hidden>
+          <form id="form" autocomplete="off">
+            <div class="panel settings">
+              <div>
+                <h2>定时运行</h2>
+                <p>使用北京时间（UTC+8）。运行期间跳过重复触发。</p>
+              </div>
+              <div class="fields">
+                <label class="inline"
+                  ><input type="checkbox" name="enabled" />启用定时任务</label
+                >
+                <label
+                  >Cron 表达式<input
+                    name="cron"
+                    required
+                    placeholder="45 6,18 * * *"
+                /></label>
+                <div class="tabs" id="presets">
+                  <button type="button" value="45 6 * * *">每天 06:45</button
+                  ><button type="button" value="45 6,18 * * *">
+                    早晚各一次</button
+                  ><button type="button" value="45 */6 * * *">每 6 小时</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel settings">
+              <div>
+                <h2>公共 M3U 与专网</h2>
+                <p>
+                  从 main
+                  获取最新播放列表。关闭同步后使用本地文件或镜像内的副本。
+                </p>
+              </div>
+              <div class="fields">
+                <label class="inline"
+                  ><input type="checkbox" name="sync" />每轮从 GitHub 同步公共
+                  M3U</label
+                >
+                <label>GitHub 仓库<input name="repo" required /></label>
+                <label
+                  >rtp2httpd 代理地址<input
+                    type="url"
+                    name="proxy"
+                    placeholder="留空时直连 IPTV 专网"
+                /></label>
+                <label
+                  >专属 M3U 里的 EPG 地址<input
+                    type="url"
+                    name="epg_url"
+                    placeholder="留空时沿用公共地址，开启发布后使用 GitHub"
+                /></label>
+                <button type="button" class="text" id="useServer">
+                  使用当前服务的 epg.xml.gz
+                </button>
+                <div class="inline">
+                  <button type="button" id="rotate">更换订阅密钥</button
+                  ><span>旧的私有订阅链接将失效</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel settings">
+              <div>
+                <h2>节目单采集</h2>
+                <p>
+                  按频道和日期选取质量更好的节目单。清空公网源地址可停用该来源。
+                </p>
+              </div>
+              <div class="fields">
+                <label class="inline"
+                  ><input
+                    type="checkbox"
+                    name="official"
+                  />使用海南广播电视总台官方节目单</label
+                >
+                <label
+                  >公网 A · XMLTV / Gzip<input type="url" name="public_url"
+                /></label>
+                <label
+                  >公网 B · XMLTV / Gzip<input type="url" name="backup_url"
+                /></label>
+                <div class="numbers">
+                  <label
+                    >历史天数<input
+                      type="number"
+                      name="history"
+                      min="0"
+                      max="7"
+                      required
+                  /></label>
+                  <label
+                    >未来天数<input
+                      type="number"
+                      name="future"
+                      min="0"
+                      max="7"
+                      required
+                  /></label>
+                  <label
+                    >专网间隔 (ms)<input
+                      type="number"
+                      name="delay_ms"
+                      min="100"
+                      max="3000"
+                      required
+                  /></label>
+                </div>
+              </div>
+            </div>
+            <div class="panel settings">
+              <div>
+                <h2>凭据与发布</h2>
+                <p>
+                  凭据保存在 NAS 数据卷中，留空不变。建议使用 HTTPS
+                  或受信的内网。
+                </p>
+              </div>
+              <div class="fields">
+                <div id="secrets"></div>
+                <label class="inline"
+                  ><input type="checkbox" name="publish" />自动提交 EPG 到
+                  GitHub</label
+                >
+                <p>
+                  首次发布会从 main 创建 epg 分支，之后只更新
+                  epg.xml.gz。请使用仅授权此仓库、具有 Contents 读写权限的专用
+                  PAT。
+                </p>
+              </div>
+            </div>
+            <div class="save">
+              <span id="saveStatus">修改将在下一轮运行生效</span
+              ><button type="reset" id="reset">还原</button
+              ><button class="primary" data-icon="save">保存设置</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="sectionTitle">
+        <h2></h2>
+        <button
+          id="close"
+          class="plain"
+          aria-label="关闭"
+          data-icon="close"
+        ></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

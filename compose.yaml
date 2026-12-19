@@ -1,0 +1,22 @@
+services:
+  iptv:
+    image: hainan-iptv:local
+    build: .
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${IPTV_BIND:-0.0.0.0}:${IPTV_PORT:-8787}:8787"
+    volumes:
+      - iptv-data:/data
+    environment:
+      IPTV_HTTPS: "${IPTV_HTTPS:-0}"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=32m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  iptv-data:
