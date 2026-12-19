@@ -1,4 +1,4 @@
-"""Run once from run.sh, or serve the NAS dashboard and its scheduler."""
+"""Run the pipeline once, or serve the NAS dashboard and its scheduler."""
 
 import argparse
 import fcntl

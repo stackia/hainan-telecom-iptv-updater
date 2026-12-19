@@ -65,7 +65,7 @@ def read(path, default=None):
 class Settings:
     sync: bool = field(default_factory=lambda: os.getenv("IPTV_SYNC") == "1")
     repo: str = "stackia/hainan-telecom-iptv-updater"
-    proxy: str = "http://192.168.50.2:5140/app/rtp2httpd"
+    proxy: str = ""
     epg_url: str = ""
     official: bool = True
     public_url: str = "https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz"
