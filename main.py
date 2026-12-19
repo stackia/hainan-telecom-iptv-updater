@@ -27,7 +27,7 @@ SERVICE_BASE = "http://192.168.1.1:1234"
 # 例如: "http://192.168.1.1:5678" 会把 http://example.com/path 转换为 http://192.168.1.1:5678/http/example.com/path
 RTP2HTTPD_HTTP_PROXY = "http://192.168.50.2:5140/app/rtp2httpd"
 M3U_SOURCE_URL = (
-    "https://gist.githubusercontent.com/stackia/9dba21f67df6cd3226d4776960ee289b/raw/"
+    "https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/%E6%B5%B7%E5%8D%97%E7%94%B5%E4%BF%A1%20IPTV.m3u8"
 )
 
 
