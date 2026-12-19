@@ -1,8 +1,10 @@
 # 海南电信 IPTV
 
-[公共 M3U](海南电信%20IPTV.m3u8) · [原始文件直链](https://raw.githubusercontent.com/stackia/hainan-telecom-iptv-updater/main/海南电信%20IPTV.m3u8) · [EPG 选源与实测](docs/epg.md)
+[订阅公共 M3U](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/%E6%B5%B7%E5%8D%97%E7%94%B5%E4%BF%A1%20IPTV.m3u8) · [下载节目单](https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/epg/epg.xml.gz) · [源文件](海南电信%20IPTV.m3u8) · [EPG 选源与实测](docs/epg.md)
 
 公共播放列表供海南电信 IPTV 组播网络使用。搭配 [rtp2httpd](https://github.com/stackia/rtp2httpd) 和自己的机顶盒凭据，可以生成带快速换台和回看参数的专属播放列表。NAS 管理台负责定时采集、频道对比、节目单合并和可选的 GitHub 发布。
+
+公共 M3U 使用 Gitee 镜像中的节目单和台标。播放器需要支持 HTTP 跳转。Gitee 会拦截带有站外 Referer 的图片请求，部分网页播放器可能无法显示台标。分享时请使用上面的订阅链接，跳转后的带签名地址会过期。
 
 ![管理台的运行概览](docs/dashboard.png)
 
@@ -11,7 +13,7 @@
 | 文件 | 谁维护 | 更新方式 |
 | --- | --- | --- |
 | `main` 分支的 `海南电信 IPTV.m3u8` | 开发机 | 手工编辑、提交和推送。NAS 默认每轮从 GitHub 读取 |
-| `logo/*.png` | 开发机 | 公共列表中 112114 台标的本地副本，原链接保持不变 |
+| `logo/*.png` | 开发机 | 台标取自 112114，公共列表通过 Gitee 的 `raw/main/logo/` 引用 |
 | `/data/web/hainan-telecom-iptv.m3u` | NAS | 带本户 RTSP 回看参数。仅供本人使用，勿提交 |
 | `/data/web/epg.xml.gz` | NAS | 合并后的 XMLTV，可在内网直接下载。开启发布后同步到 `epg` 分支 |
 
@@ -51,7 +53,7 @@ docker compose exec iptv cat /data/admin-password
 
 在管理台设置中确认仓库名，填入专用 PAT，勾选「自动提交 EPG 到 GitHub」，保存后运行一次。首次发布会从 `main` 创建 `epg` 分支，应用只对根目录的 `epg.xml.gz` 调用 [GitHub 文件写入接口](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)。PAT 的写权限覆盖所选仓库，单文件范围由应用代码限定。文件内容未变时跳过，远端冲突时停止，发布失败不删除 NAS 已生成的文件。
 
-首次成功发布后，订阅地址为 `https://raw.githubusercontent.com/stackia/hainan-telecom-iptv-updater/epg/epg.xml.gz`。其他仓库请替换用户名和仓库名。公共 M3U 的 EPG 地址仍需维护者自行决定是否调整。
+GitHub 的 EPG 直链为 `https://raw.githubusercontent.com/stackia/hainan-telecom-iptv-updater/epg/epg.xml.gz`。其他仓库请替换用户名和仓库名。本仓库的公共 M3U 通过 Gitee 的 `raw/epg/epg.xml.gz` 读取同一文件。镜像需要同步 `main` 和 `epg` 两个分支。
 
 ### 持久化与更新
 
