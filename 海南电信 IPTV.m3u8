@@ -1,68 +1,68 @@
 #EXTM3U x-tvg-url="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/epg/epg.xml.gz"
 
-#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV1.png" group-title="央视",CCTV-1
+#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-1.png" group-title="央视",CCTV-1
 rtp://239.253.64.120:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV2.png" group-title="央视",CCTV-2
+#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-2.png" group-title="央视",CCTV-2
 rtp://239.253.64.195:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV3.png" group-title="央视",CCTV-3
+#EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-3.png" group-title="央视",CCTV-3
 rtp://239.253.64.244:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV4.png" group-title="央视",CCTV-4
+#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-4.png" group-title="央视",CCTV-4
 rtp://239.253.64.196:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV5.png" group-title="央视",CCTV-5
+#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-5.png" group-title="央视",CCTV-5
 rtp://239.253.64.245:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV6.png" group-title="央视",CCTV-6
+#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-6.png" group-title="央视",CCTV-6
 rtp://239.253.64.246:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV7.png" group-title="央视",CCTV-7
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-7.png" group-title="央视",CCTV-7
 rtp://239.253.64.54:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV8.png" group-title="央视",CCTV-8
+#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-8.png" group-title="央视",CCTV-8
 rtp://239.253.64.247:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV9.png" group-title="央视",CCTV-9
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-9.png" group-title="央视",CCTV-9
 rtp://239.253.64.76:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV10.png" group-title="央视",CCTV-10
+#EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-10.png" group-title="央视",CCTV-10
 rtp://239.253.64.87:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV11.png" group-title="央视",CCTV-11
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-11.png" group-title="央视",CCTV-11
 rtp://239.253.64.70:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV12.png" group-title="央视",CCTV-12
+#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-12.png" group-title="央视",CCTV-12
 rtp://239.253.64.97:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV13.png" group-title="央视",CCTV-13
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-13.png" group-title="央视",CCTV-13
 rtp://239.253.64.59:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV14.png" group-title="央视",CCTV-14
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-14.png" group-title="央视",CCTV-14
 rtp://239.253.64.115:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV15.png" group-title="央视",CCTV-15
+#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-15.png" group-title="央视",CCTV-15
 rtp://239.253.64.72:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV164K.png" group-title="央视",CCTV-16
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-16.png" group-title="央视",CCTV-16
 rtp://239.253.64.126:5140/?fcc=10.255.75.73:15970$超高清
-#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV16.png" group-title="央视",CCTV-16
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-16.png" group-title="央视",CCTV-16
 rtp://239.253.64.251:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV17.png" group-title="央视",CCTV-17
+#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-17.png" group-title="央视",CCTV-17
 rtp://239.253.64.67:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV5+" tvg-name="CCTV5+" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV5%2B.png" group-title="央视",CCTV-5+
+#EXTINF:-1 tvg-id="CCTV5+" tvg-name="CCTV5+" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-5%2B.png" group-title="央视",CCTV-5+
 rtp://239.253.64.100:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV4K.png" group-title="央视",CCTV-4K
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-4K.png" group-title="央视",CCTV-4K
 rtp://239.253.64.48:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV4%E6%AC%A7%E6%B4%B2.png" group-title="央视",CCTV-4 欧洲
+#EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-4%20%E6%AC%A7%E6%B4%B2.png" group-title="央视",CCTV-4 欧洲
 rtp://239.253.64.77:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV4%E7%BE%8E%E6%B4%B2.png" group-title="央视",CCTV-4 美洲
+#EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CCTV-4%20%E7%BE%8E%E6%B4%B2.png" group-title="央视",CCTV-4 美洲
 rtp://239.253.64.78:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN.png" group-title="央视",CGTN
@@ -70,47 +70,47 @@ rtp://239.253.64.68:5140/?fcc=10.255.75.73:15970$高清
 #EXTINF:-1 tvg-id="CGTN" tvg-name="CGTN" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN.png" group-title="央视",CGTN
 rtp://239.253.64.17:5140/?fcc=10.255.75.73:15970$标清
 
-#EXTINF:-1 tvg-id="CGTN纪录" tvg-name="CGTN纪录" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%E7%BA%AA%E5%BD%95.png" group-title="央视",CGTN 纪录
+#EXTINF:-1 tvg-id="CGTN纪录" tvg-name="CGTN纪录" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%20%E7%BA%AA%E5%BD%95.png" group-title="央视",CGTN 纪录
 rtp://239.253.64.58:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CGTN西语" tvg-name="CGTN西语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%E8%A5%BF%E8%AF%AD.png" group-title="央视",CGTN Español
+#EXTINF:-1 tvg-id="CGTN西语" tvg-name="CGTN西语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%20Espa%C3%B1ol.png" group-title="央视",CGTN Español
 rtp://239.253.64.71:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CGTN法语" tvg-name="CGTN法语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%E6%B3%95%E8%AF%AD.png" group-title="央视",CGTN Français
+#EXTINF:-1 tvg-id="CGTN法语" tvg-name="CGTN法语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%20Fran%C3%A7ais.png" group-title="央视",CGTN Français
 rtp://239.253.64.73:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CGTN阿语" tvg-name="CGTN阿语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%E9%98%BF%E8%AF%AD.png" group-title="央视",CGTN العربية
+#EXTINF:-1 tvg-id="CGTN阿语" tvg-name="CGTN阿语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9.png" group-title="央视",CGTN العربية
 rtp://239.253.64.74:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CGTN俄语" tvg-name="CGTN俄语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%E4%BF%84%E8%AF%AD.png" group-title="央视",CGTN РУССКИЙ
+#EXTINF:-1 tvg-id="CGTN俄语" tvg-name="CGTN俄语" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CGTN%20%D0%A0%D0%A3%D0%A1%D0%A1%D0%9A%D0%98%D0%99.png" group-title="央视",CGTN РУССКИЙ
 rtp://239.253.64.75:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%864K.png" group-title="卫视",湖南卫视
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%86.png" group-title="卫视",湖南卫视
 rtp://239.253.64.60:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%86.png" group-title="卫视",湖南卫视
 rtp://239.253.64.114:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K.png" group-title="卫视",浙江卫视
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png" group-title="卫视",浙江卫视
 rtp://239.253.64.62:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png" group-title="卫视",浙江卫视
 rtp://239.253.64.206:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%864K.png" group-title="卫视",东方卫视
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png" group-title="卫视",东方卫视
 rtp://239.253.64.63:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png" group-title="卫视",东方卫视
 rtp://239.253.64.201:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K.png" group-title="卫视",江苏卫视
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%86.png" group-title="卫视",江苏卫视
 rtp://239.253.64.61:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%86.png" group-title="卫视",江苏卫视
 rtp://239.253.64.202:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="卫视",北京卫视
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%86.png" group-title="卫视",北京卫视
 rtp://239.253.64.92:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%86.png" group-title="卫视",北京卫视
 rtp://239.253.64.204:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K.png" group-title="卫视",深圳卫视
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%86.png" group-title="卫视",深圳卫视
 rtp://239.253.64.95:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%86.png" group-title="卫视",深圳卫视
 rtp://239.253.64.203:5140/?fcc=10.255.75.73:15970$高清
@@ -125,17 +125,17 @@ rtp://239.253.64.145:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B1%9F%E8%A5%BF%E5%8D%AB%E8%A7%86.png" group-title="卫视",江西卫视
 rtp://239.253.64.56:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="卫视",广东卫视
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%86.png" group-title="卫视",广东卫视
 rtp://239.253.64.96:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%86.png" group-title="卫视",广东卫视
 rtp://239.253.64.200:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%864K.png" group-title="卫视",四川卫视
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%86.png" group-title="卫视",四川卫视
 rtp://239.253.64.64:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%86.png" group-title="卫视",四川卫视
 rtp://239.253.64.81:5140/?fcc=10.255.75.73:15970$高清
 
-#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="卫视",山东卫视
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%86.png" group-title="卫视",山东卫视
 rtp://239.253.64.65:5140/?fcc=10.255.75.73:15970$超高清
 #EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%86.png" group-title="卫视",山东卫视
 rtp://239.253.64.208:5140/?fcc=10.255.75.73:15970$高清
@@ -229,19 +229,19 @@ rtp://239.253.64.122:5140/?fcc=10.255.75.73:15970
 #EXTINF:-1 tvg-id="海南少儿" tvg-name="海南少儿" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8D%97%E5%B0%91%E5%84%BF.png" group-title="海南",海南少儿
 rtp://239.253.64.124:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="海南社会与法" tvg-name="海南社会与法" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8D%97%E5%85%AC%E5%85%B1.png" group-title="海南",海南社会与法
+#EXTINF:-1 tvg-id="海南社会与法" tvg-name="海南社会与法" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8D%97%E7%A4%BE%E4%BC%9A%E4%B8%8E%E6%B3%95.png" group-title="海南",海南社会与法
 rtp://239.253.64.14:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="海口1" tvg-name="海口1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A31.png" group-title="海南",海口-1
+#EXTINF:-1 tvg-id="海口1" tvg-name="海口1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A3-1.png" group-title="海南",海口-1
 rtp://239.253.64.6:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="海口2" tvg-name="海口2" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A32.png" group-title="海南",海口-2
+#EXTINF:-1 tvg-id="海口2" tvg-name="海口2" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A3-2.png" group-title="海南",海口-2
 rtp://239.253.64.7:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="海口3" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A33.png" group-title="海南",海口-3
+#EXTINF:-1 tvg-id="海口3" tvg-name="" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E6%B5%B7%E5%8F%A3-3.png" group-title="海南",海口-3
 rtp://239.253.64.8:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="三亚1" tvg-name="三亚1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%89%E4%BA%9A.png" group-title="海南",三亚-1
+#EXTINF:-1 tvg-id="三亚1" tvg-name="三亚1" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%89%E4%BA%9A-1.png" group-title="海南",三亚-1
 rtp://239.253.64.9:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="儋州" tvg-name="儋州" tvg-logo="" group-title="海南",儋州
@@ -292,52 +292,52 @@ rtp://239.253.64.165:5140/?fcc=10.255.75.73:15970
 #EXTINF:-1 tvg-id="乐东" tvg-name="乐东" tvg-logo="" group-title="海南",乐东
 rtp://239.253.64.166:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="爱上4K" tvg-name="爱上4K" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%88%B1%E4%B8%8A4K.png" group-title="电影",爱上 4K
+#EXTINF:-1 tvg-id="爱上4K" tvg-name="爱上4K" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%88%B1%E4%B8%8A%204K.png" group-title="电影",爱上 4K
 rtp://239.253.64.243:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="电影",CHC 家庭影院
+#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%20%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="电影",CHC 家庭影院
 rtp://239.253.64.50:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC 动作电影
+#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%20%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC 动作电影
 rtp://239.253.64.51:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="CHC高清电影" tvg-name="CHC高清电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC 影迷电影
+#EXTINF:-1 tvg-id="CHC高清电影" tvg-name="CHC高清电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CHC%20%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC 影迷电影
 rtp://239.253.64.52:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV爱电影" tvg-name="IPTV爱电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%88%B1%E7%94%B5%E5%BD%B1.png" group-title="电影",IPTV 爱电影
+#EXTINF:-1 tvg-id="IPTV爱电影" tvg-name="IPTV爱电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%88%B1%E7%94%B5%E5%BD%B1.png" group-title="电影",IPTV 爱电影
 rtp://239.253.64.49:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="经典电影" tvg-name="经典电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%BB%8F%E5%85%B8%E7%94%B5%E5%BD%B1.png" group-title="电影",IPTV 经典电影
+#EXTINF:-1 tvg-id="经典电影" tvg-name="经典电影" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%BB%8F%E5%85%B8%E7%94%B5%E5%BD%B1.png" group-title="电影",IPTV 经典电影
 rtp://239.253.64.227:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="动作影院" tvg-name="动作影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%8A%A8%E4%BD%9C%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 动作影院
+#EXTINF:-1 tvg-id="动作影院" tvg-name="动作影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%8A%A8%E4%BD%9C%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 动作影院
 rtp://239.253.64.220:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="喜剧影院" tvg-name="喜剧影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%96%9C%E5%89%A7%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 喜剧影院
+#EXTINF:-1 tvg-id="喜剧影院" tvg-name="喜剧影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%96%9C%E5%89%A7%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 喜剧影院
 rtp://239.253.64.233:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="家庭影院" tvg-name="家庭影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 家庭影院
+#EXTINF:-1 tvg-id="家庭影院" tvg-name="家庭影院" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="电影",IPTV 家庭影院
 rtp://239.253.64.225:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV爱大剧" tvg-name="IPTV爱大剧" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%88%B1%E5%A4%A7%E5%89%A7.png" group-title="电视剧",IPTV 爱大剧
+#EXTINF:-1 tvg-id="IPTV爱大剧" tvg-name="IPTV爱大剧" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%88%B1%E5%A4%A7%E5%89%A7.png" group-title="电视剧",IPTV 爱大剧
 rtp://239.253.64.160:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV热播剧场" tvg-name="IPTV热播剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%83%AD%E6%92%AD%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 热播剧场
+#EXTINF:-1 tvg-id="IPTV热播剧场" tvg-name="IPTV热播剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%83%AD%E6%92%AD%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 热播剧场
 rtp://239.253.64.211:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV谍战剧场" tvg-name="IPTV谍战剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E8%B0%8D%E6%88%98%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 谍战剧场
+#EXTINF:-1 tvg-id="IPTV谍战剧场" tvg-name="IPTV谍战剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E8%B0%8D%E6%88%98%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 谍战剧场
 rtp://239.253.64.212:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="武侠剧场" tvg-name="武侠剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%AD%A6%E4%BE%A0%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 武侠剧场
+#EXTINF:-1 tvg-id="武侠剧场" tvg-name="武侠剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%AD%A6%E4%BE%A0%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 武侠剧场
 rtp://239.253.64.254:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="军旅剧场" tvg-name="军旅剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%86%9B%E6%97%85%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 军旅剧场
+#EXTINF:-1 tvg-id="军旅剧场" tvg-name="军旅剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%86%9B%E6%97%85%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 军旅剧场
 rtp://239.253.64.228:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="城市剧场" tvg-name="城市剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%9F%8E%E5%B8%82%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 城市剧场
+#EXTINF:-1 tvg-id="城市剧场" tvg-name="城市剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%9F%8E%E5%B8%82%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 城市剧场
 rtp://239.253.64.218:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="古装剧场" tvg-name="古装剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%8F%A4%E8%A3%85%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 古装剧场
+#EXTINF:-1 tvg-id="古装剧场" tvg-name="古装剧场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%8F%A4%E8%A3%85%E5%89%A7%E5%9C%BA.png" group-title="电视剧",IPTV 古装剧场
 rtp://239.253.64.221:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="睛彩篮球" tvg-name="睛彩篮球" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%9D%9B%E5%BD%A9%E7%AF%AE%E7%90%83.png" group-title="体育",睛彩篮球
@@ -346,28 +346,28 @@ rtp://239.253.64.152:5140/?fcc=10.255.75.73:15970
 #EXTINF:-1 tvg-id="睛彩竞技" tvg-name="睛彩竞技" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%9D%9B%E5%BD%A9%E7%AB%9E%E6%8A%80.png" group-title="体育",睛彩竞技
 rtp://239.253.64.151:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV爱体育" tvg-name="IPTV爱体育" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%88%B1%E4%BD%93%E8%82%B2.png" group-title="体育",IPTV 爱体育
+#EXTINF:-1 tvg-id="IPTV爱体育" tvg-name="IPTV爱体育" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%88%B1%E4%BD%93%E8%82%B2.png" group-title="体育",IPTV 爱体育
 rtp://239.253.64.125:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="足球" tvg-name="足球" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E8%B6%B3%E7%90%83.png" group-title="体育",IPTV 足球
+#EXTINF:-1 tvg-id="足球" tvg-name="足球" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E8%B6%B3%E7%90%83.png" group-title="体育",IPTV 足球
 rtp://239.253.64.237:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="武术" tvg-name="武术" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%AD%A6%E6%9C%AF.png" group-title="体育",IPTV 武术
+#EXTINF:-1 tvg-id="武术" tvg-name="武术" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%AD%A6%E6%9C%AF.png" group-title="体育",IPTV 武术
 rtp://239.253.64.170:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="台球" tvg-name="台球" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%8F%B0%E7%90%83.png" group-title="体育",IPTV 台球
+#EXTINF:-1 tvg-id="台球" tvg-name="台球" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%8F%B0%E7%90%83.png" group-title="体育",IPTV 台球
 rtp://239.253.64.164:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="高网" tvg-name="高网" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E9%AB%98%E7%BD%91.png" group-title="体育",IPTV 高网
+#EXTINF:-1 tvg-id="高网" tvg-name="高网" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E9%AB%98%E7%BD%91.png" group-title="体育",IPTV 高网
 rtp://239.253.64.250:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV少儿动画" tvg-name="IPTV少儿动画" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%B0%91%E5%84%BF%E5%8A%A8%E7%94%BB.png" group-title="少儿",IPTV 少儿动画
+#EXTINF:-1 tvg-id="IPTV少儿动画" tvg-name="IPTV少儿动画" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%B0%91%E5%84%BF%E5%8A%A8%E7%94%BB.png" group-title="少儿",IPTV 少儿动画
 rtp://239.253.64.232:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="早教" tvg-name="早教" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%97%A9%E6%95%99.png" group-title="少儿",IPTV 早教
+#EXTINF:-1 tvg-id="早教" tvg-name="早教" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%97%A9%E6%95%99.png" group-title="少儿",IPTV 早教
 rtp://239.253.64.236:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="动画" tvg-name="动画" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%8A%A8%E7%94%BB.png" group-title="少儿",IPTV 动画
+#EXTINF:-1 tvg-id="动画" tvg-name="动画" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%8A%A8%E7%94%BB.png" group-title="少儿",IPTV 动画
 rtp://239.253.64.163:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A.png" group-title="少儿",金鹰卡通
@@ -382,73 +382,73 @@ rtp://239.253.64.127:5140/?fcc=10.255.75.73:15970
 #EXTINF:-1 tvg-id="金鹰纪实" tvg-name="金鹰纪实" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E9%87%91%E9%B9%B0%E7%BA%AA%E5%AE%9E.png" group-title="纪实",金鹰纪实
 rtp://239.253.64.168:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV野外" tvg-name="IPTV野外" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E9%87%8E%E5%A4%96.png" group-title="纪实",IPTV 野外
+#EXTINF:-1 tvg-id="IPTV野外" tvg-name="IPTV野外" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E9%87%8E%E5%A4%96.png" group-title="纪实",IPTV 野外
 rtp://239.253.64.215:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="地理" tvg-name="地理" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%9C%B0%E7%90%86.png" group-title="纪实",IPTV 地理
+#EXTINF:-1 tvg-id="地理" tvg-name="地理" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%9C%B0%E7%90%86.png" group-title="纪实",IPTV 地理
 rtp://239.253.64.219:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="解密" tvg-name="解密" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E8%A7%A3%E5%AF%86.png" group-title="纪实",IPTV 解密
+#EXTINF:-1 tvg-id="解密" tvg-name="解密" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E8%A7%A3%E5%AF%86.png" group-title="纪实",IPTV 解密
 rtp://239.253.64.141:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="军事" tvg-name="军事" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%86%9B%E4%BA%8B.png" group-title="纪实",IPTV 军事
+#EXTINF:-1 tvg-id="军事" tvg-name="军事" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%86%9B%E4%BA%8B.png" group-title="纪实",IPTV 军事
 rtp://239.253.64.229:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="睛彩广场舞" tvg-name="睛彩广场舞" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%9D%9B%E5%BD%A9%E5%B9%BF%E5%9C%BA%E8%88%9E.png" group-title="文艺",睛彩广场舞
 rtp://239.253.64.154:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV爱综艺" tvg-name="IPTV爱综艺" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%88%B1%E7%BB%BC%E8%89%BA.png" group-title="文艺",IPTV 爱综艺
+#EXTINF:-1 tvg-id="IPTV爱综艺" tvg-name="IPTV爱综艺" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%88%B1%E7%BB%BC%E8%89%BA.png" group-title="文艺",IPTV 爱综艺
 rtp://239.253.64.10:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV相声小品" tvg-name="IPTV相声小品" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%9B%B8%E5%A3%B0%E5%B0%8F%E5%93%81.png" group-title="文艺",IPTV 相声小品
+#EXTINF:-1 tvg-id="IPTV相声小品" tvg-name="IPTV相声小品" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%9B%B8%E5%A3%B0%E5%B0%8F%E5%93%81.png" group-title="文艺",IPTV 相声小品
 rtp://239.253.64.214:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="音乐现场" tvg-name="音乐现场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E9%9F%B3%E4%B9%90%E7%8E%B0%E5%9C%BA.png" group-title="文艺",IPTV 音乐现场
+#EXTINF:-1 tvg-id="音乐现场" tvg-name="音乐现场" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E9%9F%B3%E4%B9%90%E7%8E%B0%E5%9C%BA.png" group-title="文艺",IPTV 音乐现场
 rtp://239.253.64.235:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="国学" tvg-name="国学" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%9B%BD%E5%AD%A6.png" group-title="文艺",IPTV 国学
+#EXTINF:-1 tvg-id="国学" tvg-name="国学" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%9B%BD%E5%AD%A6.png" group-title="文艺",IPTV 国学
 rtp://239.253.64.222:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="戏曲" tvg-name="戏曲" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%88%8F%E6%9B%B2.png" group-title="文艺",IPTV 戏曲
+#EXTINF:-1 tvg-id="戏曲" tvg-name="戏曲" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%88%8F%E6%9B%B2.png" group-title="文艺",IPTV 戏曲
 rtp://239.253.64.234:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="墨宝" tvg-name="墨宝" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%A2%A8%E5%AE%9D.png" group-title="文艺",IPTV 墨宝
+#EXTINF:-1 tvg-id="墨宝" tvg-name="墨宝" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%A2%A8%E5%AE%9D.png" group-title="文艺",IPTV 墨宝
 rtp://239.253.64.158:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="中国天气" tvg-name="中国天气" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E4%B8%AD%E5%9B%BD%E5%A4%A9%E6%B0%94.png" group-title="生活",中国天气
 rtp://239.253.64.79:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV收视指南" tvg-name="IPTV收视指南" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%94%B6%E8%A7%86%E6%8C%87%E5%8D%97.png" group-title="生活",IPTV 收视指南
+#EXTINF:-1 tvg-id="IPTV收视指南" tvg-name="IPTV收视指南" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%94%B6%E8%A7%86%E6%8C%87%E5%8D%97.png" group-title="生活",IPTV 收视指南
 rtp://239.253.64.238:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV魅力时尚" tvg-name="IPTV魅力时尚" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E9%AD%85%E5%8A%9B%E6%97%B6%E5%B0%9A.png" group-title="生活",IPTV 魅力时尚
+#EXTINF:-1 tvg-id="IPTV魅力时尚" tvg-name="IPTV魅力时尚" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E9%AD%85%E5%8A%9B%E6%97%B6%E5%B0%9A.png" group-title="生活",IPTV 魅力时尚
 rtp://239.253.64.231:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="IPTV法治" tvg-name="IPTV法治" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E6%B3%95%E6%B2%BB.png" group-title="生活",IPTV 法治
+#EXTINF:-1 tvg-id="IPTV法治" tvg-name="IPTV法治" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E6%B3%95%E6%B2%BB.png" group-title="生活",IPTV 法治
 rtp://239.253.64.213:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="美人" tvg-name="美人" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%BE%8E%E4%BA%BA.png" group-title="生活",IPTV 美人
+#EXTINF:-1 tvg-id="美人" tvg-name="美人" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%BE%8E%E4%BA%BA.png" group-title="生活",IPTV 美人
 rtp://239.253.64.123:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="精选" tvg-name="精选" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%B2%BE%E9%80%89.png" group-title="生活",IPTV 精选
+#EXTINF:-1 tvg-id="精选" tvg-name="精选" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%B2%BE%E9%80%89.png" group-title="生活",IPTV 精选
 rtp://239.253.64.224:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="爱生活" tvg-name="爱生活" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E7%88%B1%E7%94%9F%E6%B4%BB.png" group-title="生活",IPTV 爱生活
+#EXTINF:-1 tvg-id="爱生活" tvg-name="爱生活" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E7%88%B1%E7%94%9F%E6%B4%BB.png" group-title="生活",IPTV 爱生活
 rtp://239.253.64.216:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="睛彩青少" tvg-name="睛彩青少" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E7%9D%9B%E5%BD%A9%E9%9D%92%E5%B0%91.png" group-title="教育",睛彩青少
 rtp://239.253.64.153:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="中国教育1台" tvg-name="中国教育1台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV1.png" group-title="教育",CETV-1
+#EXTINF:-1 tvg-id="中国教育1台" tvg-name="中国教育1台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV-1.png" group-title="教育",CETV-1
 rtp://239.253.64.169:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="好学生" tvg-name="好学生" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%E5%A5%BD%E5%AD%A6%E7%94%9F.png" group-title="教育",IPTV 好学生
+#EXTINF:-1 tvg-id="好学生" tvg-name="好学生" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/IPTV%20%E5%A5%BD%E5%AD%A6%E7%94%9F.png" group-title="教育",IPTV 好学生
 rtp://239.253.64.223:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="中国教育2台" tvg-name="中国教育2台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV2.png" group-title="教育",CETV-2
+#EXTINF:-1 tvg-id="中国教育2台" tvg-name="中国教育2台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV-2.png" group-title="教育",CETV-2
 rtp://239.253.64.128:5140/?fcc=10.255.75.73:15970
 
-#EXTINF:-1 tvg-id="中国教育4台" tvg-name="中国教育4台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV4.png" group-title="教育",CETV-4
+#EXTINF:-1 tvg-id="中国教育4台" tvg-name="中国教育4台" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/CETV-4.png" group-title="教育",CETV-4
 rtp://239.253.64.139:5140/?fcc=10.255.75.73:15970
 
 #EXTINF:-1 tvg-id="山东教育卫视" tvg-name="山东教育卫视" tvg-logo="https://gitee.com/stackia/hainan-telecom-iptv-updater/raw/main/logo/%E5%B1%B1%E4%B8%9C%E6%95%99%E8%82%B2.png" group-title="教育",山东教育
