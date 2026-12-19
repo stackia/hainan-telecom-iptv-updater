@@ -67,7 +67,8 @@ class Settings:
     epg_url: str = ""
     official: bool = True
     public_url: str = "https://gitee.com/mytv-android/myepg/raw/master/output/epg.gz"
-    backup_url: str = "https://epg.112114.xyz/pp.xml.gz"
+    backup_url: str = "https://raw.githubusercontent.com/fanmingming/live/main/e.xml"
+    extra_url: str = "https://gitee.com/taksssss/tv/raw/main/epg/epgpw_cn.xml.gz"
     history: int = 7
     future: int = 2
     delay_ms: int = 250
@@ -116,7 +117,13 @@ class Settings:
             "/"
         )[1] in (".", ".."):
             raise Problem("请填写 GitHub 用户名/仓库名")
-        for url in (self.proxy, self.public_url, self.backup_url, self.epg_url):
+        for url in (
+            self.proxy,
+            self.public_url,
+            self.backup_url,
+            self.extra_url,
+            self.epg_url,
+        ):
             if not url:
                 continue
             try:

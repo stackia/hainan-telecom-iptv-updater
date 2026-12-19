@@ -281,7 +281,9 @@ def choose(candidates):
     if reference:
         starts = [s.start for s in reference[2]]
         for _, key, rows, metric in ranked:
-            if len(rows) >= 8 and key.startswith(("public", "backup", "cache")):
+            if len(rows) >= 8 and key.startswith(
+                ("public", "backup", "extra", "cache")
+            ):
                 agree = sum(
                     any(abs(row.start - t) <= 90 for row in rows) for t in starts
                 ) / len(starts)

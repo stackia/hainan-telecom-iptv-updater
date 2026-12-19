@@ -100,6 +100,7 @@ class Pipeline(unittest.TestCase):
             official=False,
             public_url="",
             backup_url="",
+            extra_url="",
         )
         self.cfg.validate()
         self.iptv = Mock()
@@ -189,6 +190,19 @@ class Pipeline(unittest.TestCase):
         self.warning.assert_called()
 
     def test_invalid_public_guide_is_nonfatal(self):
-        with patch("iptv.epg.download", side_effect=[b"<invalid", requests.Timeout()]):
+        with patch(
+            "iptv.epg.download",
+            side_effect=[b"<invalid", requests.Timeout(), b"<tv />"],
+        ):
             pipeline.collect_public(Settings(), ["tv"], [D], {}, Mock(), self.warning)
-        self.assertEqual(self.warning.call_count, 2)
+        self.assertEqual(self.warning.call_count, 3)
+        self.assertIn("Timeout", self.warning.call_args_list[1].args[0])
+
+    def test_three_public_feeds_score_separately_even_with_same_id(self):
+        options = defaultdict(dict)
+        xml = b'<tv><programme channel="tv" start="20261220000000 +0800" stop="20261220010000 +0800"><title>One</title></programme></tv>'
+        with patch("iptv.epg.download", return_value=xml):
+            pipeline.collect_public(Settings(), ["tv"], [D], options, Mock(), self.fail)
+        self.assertEqual(set(options["tv", D]), {"public:tv", "backup:tv", "extra:tv"})
+        _, report = epg.choose({"private:1": schedule(), "extra:tv": schedule(1200)})
+        self.assertTrue(report["scores"]["extra:tv"]["conflict"])

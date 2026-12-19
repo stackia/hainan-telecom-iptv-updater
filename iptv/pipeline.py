@@ -84,23 +84,26 @@ def collect_public(cfg, targets, days, candidates, progress, warn):
     for key, title, url in [
         ("public", "公网 A", cfg.public_url),
         ("backup", "公网 B", cfg.backup_url),
+        ("extra", "公网 C", cfg.extra_url),
     ]:
         if not url:
             continue
         progress("public", f"下载并解析{title}")
         try:
             rows = epg.public_slots(epg.download(url), targets, days)
-            if not rows:
-                raise ValueError
-        except (
-            requests.RequestException,
-            OSError,
-            EOFError,
-            zlib.error,
-            ValueError,
-            ParseError,
-        ):
-            warn(f"{title} 下载失败、文件损坏或日期范围内无匹配数据")
+        except requests.RequestException as exc:
+            code = (
+                f"HTTP {exc.response.status_code}"
+                if exc.response is not None
+                else type(exc).__name__
+            )
+            warn(f"{title} 下载失败（{code}）")
+            continue
+        except (OSError, EOFError, zlib.error, ValueError, ParseError):
+            warn(f"{title} 无法解析，请检查 XMLTV 或 gzip 文件")
+            continue
+        if not rows:
+            warn(f"{title} 在日期范围内无匹配数据")
             continue
         for (channel, day, code), slots in rows.items():
             candidates[channel, day][key + ":" + code] = slots

@@ -53,6 +53,7 @@ const sources = {
   private: "专网",
   public: "公网 A",
   backup: "公网 B",
+  extra: "公网 C",
   missing: "无节目",
   cache: "上次结果",
 };
@@ -403,6 +404,7 @@ function showChart() {
             official: 1,
             public: 2,
             backup: 2,
+            extra: 2,
             cache: 3,
             missing: 4,
           }[row.source.split(":")[0]]

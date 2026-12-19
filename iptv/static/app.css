@@ -368,6 +368,10 @@ main.shell {
   background: #e0f6fb;
   color: #097386;
 }
+.extra {
+  color: #9d427b;
+  background: #f9eaf5;
+}
 .violet,
 .backup {
   color: #7652cb;
