@@ -27,7 +27,10 @@
           <summary>首次登录</summary>
           <p>在 NAS 的项目目录运行</p>
           <code>docker compose exec iptv cat /data/admin-password</code>
-          <p>已设置 IPTV_ADMIN_PASSWORD 时，请用该密码。</p>
+          <p>
+            自定义密码后文件中只保存哈希，请用设置的密码登录。环境变量
+            IPTV_ADMIN_PASSWORD 优先。
+          </p>
         </details>
       </form>
     </section>

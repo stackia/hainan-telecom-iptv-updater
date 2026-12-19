@@ -2,6 +2,7 @@
 
 import gzip
 import os
+import re
 import secrets
 import threading
 import time
@@ -11,8 +12,11 @@ from datetime import timedelta
 from defusedxml import ElementTree as ET
 from flask import Flask, request, send_file, session
 from werkzeug.exceptions import HTTPException
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from .config import EPG, M3U, Problem, read, write
+
+ADMIN_HASH_METHOD = "scrypt:32768:8:3"
 
 
 def get_secret(path):
@@ -22,6 +26,32 @@ def get_secret(path):
     if len(secret) < 16:
         raise Problem(f"请检查 {path.name} 文件，密钥长度至少 16 位")
     return secret
+
+
+def set_admin_password(data, password):
+    """Replace only the console credential. Existing sessions end on restart."""
+    if os.getenv("IPTV_ADMIN_PASSWORD"):
+        raise Problem("当前由 IPTV_ADMIN_PASSWORD 管理密码，请修改环境变量")
+    if len(password) < 10 or not password.strip():
+        raise Problem("自定义管理密码至少需要 10 个字符")
+    hashed = generate_password_hash(password, method=ADMIN_HASH_METHOD)
+    write(data / "admin-password", (hashed + "\n").encode())
+
+
+def admin_verifier(data):
+    admin = os.getenv("IPTV_ADMIN_PASSWORD")
+    if not admin:
+        admin = get_secret(data / "admin-password")
+        if admin.startswith("scrypt:"):
+            if not re.fullmatch(
+                re.escape(ADMIN_HASH_METHOD) + r"\$[A-Za-z0-9]{16}\$[0-9a-f]{128}",
+                admin,
+            ):
+                raise Problem("管理密码哈希无效，请重新设置管理密码")
+            return lambda password: check_password_hash(admin, password)
+    if len(admin) < 12:
+        raise Problem("管理密码至少需要 12 个字符")
+    return lambda password: secrets.compare_digest(password.encode(), admin.encode())
 
 
 def create_app(runner):
@@ -37,11 +67,7 @@ def create_app(runner):
         PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
         SESSION_REFRESH_EACH_REQUEST=False,
     )
-    admin = os.getenv("IPTV_ADMIN_PASSWORD") or get_secret(
-        runner.data / "admin-password"
-    )
-    if len(admin) < 12:
-        raise Problem("管理密码至少需要 12 个字符")
+    verify_admin = admin_verifier(runner.data)
     key_path = runner.data / "playlist-key"
     get_secret(key_path)
     failures = deque(maxlen=12)
@@ -94,9 +120,7 @@ def create_app(runner):
             current = time.monotonic()
             if len(failures) == failures.maxlen and failures[0] > current - 60:
                 return {"error": "尝试过于频繁，请稍后再试"}, 429
-            if not isinstance(pwd, str) or not secrets.compare_digest(
-                pwd.encode(), admin.encode()
-            ):
+            if not isinstance(pwd, str) or not verify_admin(pwd):
                 failures.append(current)
                 return {"error": "管理密码不正确"}, 401
             failures.clear()

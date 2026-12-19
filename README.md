@@ -58,7 +58,7 @@ GitHub 的 EPG 直链为 `https://raw.githubusercontent.com/stackia/hainan-telec
 ### 持久化与更新
 
 - Compose 使用命名卷 `iptv-data` 挂载到 `/data`。保持相同的项目名和目录，更新时重新导入镜像并运行 `docker compose up -d --no-build --force-recreate`。不要用 `down -v` 更新。
-- `config.json` 中的 UI 凭据以明文保存在数据卷内，文件权限为 0600。管理密码和订阅密钥也在该卷内，请限制访问、妥善保护备份和反代访问日志。不要把整个数据卷作为静态网站。
+- `config.json` 中的 UI 凭据以明文保存在数据卷内，文件权限为 0600。初始管理密码和订阅密钥也在该卷内。[修改管理台密码](docs/nas.md#修改管理台密码)后，管理密码文件仅保留带随机盐的 scrypt 哈希。请限制访问、妥善保护备份和反代访问日志。不要把整个数据卷作为静态网站。
 - 可通过容器环境传入 `AUTHENTICATOR`、`IPTV_PASSWORD` 和 `GITHUB_EPG_PAT`，优先于 UI 保存的值。页面只显示凭据状态。管理密码可用 `IPTV_ADMIN_PASSWORD` 覆盖，至少 12 个字符。
 - 订阅链接本身是密钥。泄露时在设置里更换，旧链接会失效。内网 `/epg.xml.gz` 和 `/healthz` 无需登录。
 - 查看日志用 `docker compose logs --tail 100 iptv`。若新旧列表至少保留 10 个原有回看地址，且本轮回看匹配率跌到 70% 以下，服务会保留旧列表并提示检查。单独更新 `main` 的 M3U 不需要重新构建，保持「每轮从 GitHub 同步」开启即可。已配置的 PAT 也用于读取 GitHub Contents API，管理台的运行详情显示同步时的剩余配额及可用的令牌到期时间。到期前 30 天内显示换证提醒。API 限流或连接失败时，匿名尝试同一仓库的 Raw 地址，令牌只发送到 api.github.com。无法读到有效源文件时使用已验证的缓存或内置副本并跳过发布。

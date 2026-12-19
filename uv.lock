@@ -120,6 +120,7 @@ dependencies = [
     { name = "pycryptodome" },
     { name = "requests" },
     { name = "waitress" },
+    { name = "werkzeug" },
 ]
 
 [package.dev-dependencies]
@@ -135,6 +136,7 @@ requires-dist = [
     { name = "pycryptodome", specifier = ">=3.23.0" },
     { name = "requests", specifier = ">=2.32.5" },
     { name = "waitress", specifier = ">=3,<4" },
+    { name = "werkzeug", specifier = ">=3.1,<4" },
 ]
 
 [package.metadata.requires-dev]

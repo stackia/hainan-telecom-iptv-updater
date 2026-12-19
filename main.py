@@ -2,6 +2,7 @@
 
 import argparse
 import fcntl
+import getpass
 import logging
 import os
 from pathlib import Path
@@ -14,7 +15,11 @@ logger = logging.getLogger(__name__)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serve", action="store_true", help="Web 管理和定时任务")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--serve", action="store_true", help="Web 管理和定时任务")
+    mode.add_argument(
+        "--set-admin-password", action="store_true", help="交互式修改管理台密码"
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
@@ -23,6 +28,15 @@ def main():
     data = Path(os.getenv("IPTV_DATA", ROOT / "data"))
     output = Path(os.getenv("IPTV_OUTPUT", ROOT / "web"))
     data.mkdir(parents=True, exist_ok=True)
+    if args.set_admin_password:
+        from iptv.server import set_admin_password
+
+        password = getpass.getpass("新管理密码（至少 10 个字符）：")
+        if password != getpass.getpass("再次输入新密码："):
+            raise Problem("两次输入不一致，密码未修改")
+        set_admin_password(data, password)
+        logger.info("已保存新密码的哈希，重启管理台后生效")
+        return 0
     with (data / "pipeline.lock").open("a") as lock:
         os.fchmod(lock.fileno(), 0o600)
         try:
@@ -43,7 +57,7 @@ def main():
 
         app = create_app(runner)
         if not os.getenv("IPTV_ADMIN_PASSWORD"):
-            logger.info("管理密码保存在 %s", data / "admin-password")
+            logger.info("管理台凭据文件为 %s", data / "admin-password")
         runner.schedule()
         serve(
             app, host=args.host, port=args.port, threads=4, max_request_body_size=32768

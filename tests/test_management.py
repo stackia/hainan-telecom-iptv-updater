@@ -10,7 +10,7 @@ import requests
 
 from iptv.config import CST, EPG, M3U, Problem, Settings, read, write
 from iptv.runner import Runner
-from iptv.server import create_app
+from iptv.server import create_app, set_admin_password
 
 AUTH = "01" * 80
 PAT = "github_pat_" + "x" * 46
@@ -141,6 +141,52 @@ class Management(unittest.TestCase):
         self.assertEqual(anonymous.get(url).status_code, 404)
         self.assertEqual(anonymous.get("/data/admin-password").status_code, 404)
         self.assertEqual(anonymous.get("/static/../config.json").status_code, 404)
+
+    def test_password_reset_survives_restart_and_preserves_feed(self):
+        new = "NewPass-123"
+        key_file = self.data / "playlist-key"
+        key = key_file.read_bytes()
+        path = self.data / "admin-password"
+        with patch.dict(os.environ, {"IPTV_ADMIN_PASSWORD": ""}):
+            old_client = create_app(self.runner).test_client()
+            old = path.read_text().strip()
+            self.assertEqual(
+                old_client.post(
+                    "/api/login", json={"password": old}, headers=HEADERS
+                ).status_code,
+                200,
+            )
+            cookie = old_client.get_cookie("hn_iptv")
+            set_admin_password(self.data, new)
+            stored = path.read_text().strip()
+            self.assertTrue(stored.startswith("scrypt:"))
+            self.assertNotIn(new, stored)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            fresh = create_app(self.runner).test_client()
+            fresh.set_cookie("hn_iptv", cookie.value)
+            self.assertEqual(fresh.get("/api/status").status_code, 401)
+            for value, expected in [(old, 401), (stored, 401), (new, 200)]:
+                result = fresh.post(
+                    "/api/login", json={"password": value}, headers=HEADERS
+                )
+                self.assertEqual(result.status_code, expected)
+            self.assertEqual(fresh.get("/api/status").status_code, 200)
+            self.assertEqual(key, key_file.read_bytes())
+
+    def test_admin_reset_guards(self):
+        path = self.data / "admin-password"
+        with self.assertRaises(Problem):
+            set_admin_password(self.data, "managed-by-env")
+        self.assertFalse(path.exists())
+        with patch.dict(os.environ, {"IPTV_ADMIN_PASSWORD": ""}):
+            with self.assertRaises(Problem):
+                set_admin_password(self.data, "short")
+            self.assertFalse(path.exists())
+            write(path, b"scrypt:32768:8:3$incomplete")
+            with self.assertRaises(Problem):
+                create_app(self.runner)
+        self.client = create_app(self.runner).test_client()
+        self.login()
 
     def test_inherited_acl_survives_replace_but_secrets_stay_private(self):
         path = self.runner.output / M3U

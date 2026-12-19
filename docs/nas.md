@@ -16,6 +16,17 @@ docker compose exec iptv cat /data/admin-password
 
 压缩包不含个人凭据。请保护 NAS 的数据卷、日志和备份。替换镜像后在同一目录用 `docker compose up -d --no-build --force-recreate` 更新，保留原数据卷。
 
+### 修改管理台密码
+
+在 NAS 的 Compose 项目目录交互式输入两次新密码。使用至少 10 个字符。重启前请确认没有采集任务正在运行。
+
+```sh
+docker compose exec iptv /app/.venv/bin/python main.py --set-admin-password
+docker compose restart iptv
+```
+
+重启后旧登录会话失效，专属 M3U 的订阅密钥保持不变。`admin-password` 文件将只保存带随机盐的 scrypt 哈希，忘记密码可重复以上操作。若已配置 `IPTV_ADMIN_PASSWORD`，请在部署环境中修改它并重新创建容器。
+
 ## 飞牛 fnOS 与同机 rtp2httpd
 
 在 Docker 的「本地镜像」中从 NAS 文件导入镜像。选择「Compose → 新增项目」，指定存放 `docker-compose.yml` 的目录，确认使用现有配置。若要直接在文件管理器中维护数据，把 `iptv-data:/data` 改为 `./data:/data`，先创建仅 UID 1000 可读写的 data 子目录。用 `cat data/admin-password` 读取管理密码。已有部署更新时要保留原有挂载方式。
