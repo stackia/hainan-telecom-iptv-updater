@@ -1,11 +1,9 @@
 import unittest
-from urllib.parse import unquote
 
 from iptv.config import SOURCE, Problem
 from iptv.github import validate_source
 from iptv.playlist import compare_channel_names, parse_m3u_entries, prepare
 from iptv.provider import parse_channels
-from tools.download_logos import MIRROR, PREFIX, upstream_urls
 
 SOURCE_TEXT = """#EXTM3U x-tvg-url="https://example.org/guide"
 #EXTINF:-1 tvg-id="CCTV5+" tvg-logo="station.png",CCTV-5+
@@ -28,18 +26,6 @@ def channel(name, code, address="239.0.0.1:1234"):
 
 
 class Playlist(unittest.TestCase):
-    def test_logo_downloads_from_mirror_and_legacy_names(self):
-        source = f'''tvg-logo="{MIRROR}CCTV5%2B.png"
-            tvg-logo="{PREFIX}CCTV5+.png"
-            tvg-logo="{MIRROR}%E6%B5%B7%E5%8D%97.png"
-            tvg-logo="" tvg-logo="https://example.org/logo.png"'''
-        self.assertEqual(
-            {unquote(s) for s in upstream_urls(source)},
-            {PREFIX + "CCTV5+.png", PREFIX + "海南.png"},
-        )
-        with self.assertRaises(ValueError):
-            upstream_urls(f'tvg-logo="{MIRROR}..%2Funsafe.png"')
-
     def test_alias_collision_and_new_channel(self):
         ch = [
             channel("CCTV5高清", "real"),

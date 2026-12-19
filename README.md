@@ -13,7 +13,7 @@
 | 文件 | 谁维护 | 更新方式 |
 | --- | --- | --- |
 | `main` 分支的 `海南电信 IPTV.m3u8` | 开发机 | 手工编辑、提交和推送。NAS 默认每轮从 GitHub 读取 |
-| `logo/*.png` | 开发机 | 台标取自 112114，公共列表通过 Gitee 的 `raw/main/logo/` 引用 |
+| `logo/*.png` | 开发机 | [台标维护](docs/logos.md)，公共列表通过 Gitee 的 `raw/main/logo/` 引用 |
 | `/data/web/hainan-telecom-iptv.m3u` | NAS | 带本户 RTSP 回看参数。仅供本人使用，勿提交 |
 | `/data/web/epg.xml.gz` | NAS | 合并后的 XMLTV，可在内网直接下载。开启发布后同步到 `epg` 分支 |
 
@@ -69,7 +69,7 @@ GitHub 的 EPG 直链为 `https://raw.githubusercontent.com/stackia/hainan-telec
 uv sync --locked
 uv run main.py --serve                 # 本地管理台 127.0.0.1:8787
 uv run main.py                         # 单次运行，也兼容原本的 run.sh
-uv run tools/download_logos.py         # 只下载缺失的 112114 台标
+uv run tools/download_logos.py         # 校验台标链接，仅从本地 HEAD 恢复缺图
 uv run python -m unittest discover -s tests
 uv run ruff check .
 ```
