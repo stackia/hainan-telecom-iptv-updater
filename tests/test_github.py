@@ -71,6 +71,23 @@ class GitHub(unittest.TestCase):
         self.assertEqual(publish(CFG, DATA), "unchanged")
         self.assertEqual(req.call_count, 1)
 
+    @patch("requests.get")
+    def test_rate_limit_retries_raw_main_without_pat(self, req):
+        blocked = Mock()
+        blocked.raise_for_status.side_effect = requests.HTTPError(
+            response=Mock(status_code=403)
+        )
+        req.side_effect = [blocked, Mock(content=SOURCE.read_bytes())]
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(
+                playlist(CFG, Path(folder), self.fail), (SOURCE.read_text(), "github")
+            )
+        self.assertEqual(
+            req.call_args.args[0],
+            f"https://raw.githubusercontent.com/{CFG.repo}/main/{SOURCE.name}",
+        )
+        self.assertNotIn(CFG.pat, str(req.call_args_list))
+
     def test_source_of_truth_and_fallback(self):
         with tempfile.TemporaryDirectory() as folder, patch("requests.get") as req:
             data = Path(folder)

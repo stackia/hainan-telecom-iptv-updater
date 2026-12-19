@@ -31,13 +31,24 @@ def playlist(cfg, data, warn):
         return validate_source(SOURCE.read_bytes()), "local"
     cache = data / ("source-" + cfg.repo.replace("/", "--") + ".m3u8")
     try:
-        resp = requests.get(
-            f"https://api.github.com/repos/{cfg.repo}/contents/{SOURCE.name}",
-            params={"ref": "main"},
-            headers={"Accept": "application/vnd.github.raw+json"},
-            timeout=(6, 20),
-        )
-        resp.raise_for_status()
+        try:
+            resp = requests.get(
+                f"https://api.github.com/repos/{cfg.repo}/contents/{SOURCE.name}",
+                params={"ref": "main"},
+                headers={"Accept": "application/vnd.github.raw+json"},
+                timeout=(6, 20),
+            )
+            resp.raise_for_status()
+        except requests.RequestException as exc:
+            # Anonymous Contents API limits are shared by the entire NAT.
+            # Keep reads independent from the dedicated write credential.
+            if exc.response is not None and exc.response.status_code == 404:
+                raise
+            resp = requests.get(
+                f"https://raw.githubusercontent.com/{cfg.repo}/main/{SOURCE.name}",
+                timeout=(6, 20),
+            )
+            resp.raise_for_status()
         text = validate_source(resp.content)
         write(cache, resp.content)
         return text, "github"
