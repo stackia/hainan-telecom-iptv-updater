@@ -16,7 +16,10 @@ class Logos(unittest.TestCase):
             with self.subTest(name=name):
                 data = (ROOT / "logo" / name).read_bytes()
                 self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
-                self.assertEqual(struct.unpack(">IIBB", data[16:26]), (400, 200, 8, 6))
+                width, height, depth, color_type = struct.unpack(">IIBB", data[16:26])
+                self.assertEqual((width, height, depth), (400, 200, 8))
+                # PNG optimizers can store monochrome RGBA logos as gray + alpha.
+                self.assertIn(color_type, (4, 6))
 
     def test_exact_names(self):
         line = f'#EXTINF:-1 tvg-logo="{MIRROR}A%20%2B.png",A +'
