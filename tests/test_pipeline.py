@@ -214,6 +214,44 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(options["tv", D]["private:ch1"], schedule())
         self.warning.assert_called()
 
+    def test_private_failure_details_are_bounded_and_redacted(self):
+        response = requests.Response()
+        response.status_code = 429
+        self.iptv.programmes.side_effect = [
+            requests.HTTPError(AUTH, response=response),
+            [],
+        ] * 51
+        with (
+            patch("iptv.pipeline.time.sleep"),
+            self.assertLogs("iptv.pipeline") as logs,
+        ):
+            result = pipeline.collect_private(
+                self.iptv,
+                self.cfg,
+                self.root,
+                [D],
+                D,
+                {"tv": {str(i): "tv" for i in range(102)}},
+                defaultdict(dict),
+                Mock(),
+                self.warning,
+            )
+        self.assertEqual(result["failure_counts"], {"HTTPError · HTTP 429": 51})
+        self.assertEqual(len(result["private_failures"]), 50)
+        first = result["private_failures"][0]
+        self.assertEqual(
+            (first["channel"], first["code"], first["day"]), ("tv", "0", str(D))
+        )
+        self.assertEqual(first["http"], 429)
+        self.assertNotIn(AUTH, json.dumps(result) + str(logs.output))
+
+    def test_channel_failure_preserves_http_status(self):
+        self.iptv.channels.side_effect = Problem("解析失败")
+        self.iptv.last_status = 200
+        with self.assertRaises(Problem), self.assertLogs("iptv.pipeline"):
+            self.execute()
+        self.assertEqual(self.info["private_failures"][0]["http"], 200)
+
     def test_invalid_public_guide_is_nonfatal(self):
         with patch(
             "iptv.epg.download",

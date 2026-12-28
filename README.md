@@ -52,7 +52,7 @@ docker compose exec iptv cat /data/admin-password   # 读取初始管理密码
    - 同一台机器：让 rtp2httpd [直接读取磁盘上的 M3U 文件](docs/nas.md#从磁盘读取专属-m3u)，管理台停机时也不影响播放。
    - 不同机器：在「专属 M3U」点「复制订阅」，填入 rtp2httpd 的 `external-m3u`。参见 [rtp2httpd 文档](https://github.com/stackia/rtp2httpd/blob/main/docs/guide/m3u-integration.md)。
 
-定时任务使用北京时间的五段 Cron 表达式，默认 `45 6,18 * * *`（每天 06:45 和 18:45）。未填写凭据时不会定时运行。
+定时任务使用北京时间的五段 Cron 表达式，默认 `45 6 * * *`（每天 06:45）。未填写凭据时不会定时运行。
 
 ### 发布节目单到 GitHub（可选）
 
@@ -81,7 +81,7 @@ docker compose exec iptv cat /data/admin-password   # 读取初始管理密码
 - 修改管理密码见 [NAS 离线安装](docs/nas.md#修改管理台密码)。
 - 专属 M3U 的订阅链接本身就是密钥，泄露后可在设置里更换，旧链接随即失效。`/epg.xml.gz` 和 `/healthz` 无需登录。
 - 若某次运行的回看匹配率明显下降（低于 70%），服务会保留上一版专属 M3U 并在页面提示。
-- 查看日志：`docker compose logs --tail 100 iptv`。
+- 在「运行概览 → 运行记录」点击任务状态查看专网异常。最近 30 轮各保留前 50 条明细和全部错误的分类计数。升级前的记录只有原有摘要。容器日志可用 `docker compose logs --tail 100 iptv` 查看。
 
 ## 开发
 

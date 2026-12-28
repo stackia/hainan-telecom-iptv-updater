@@ -224,7 +224,7 @@ class Management(unittest.TestCase):
             self.runner.tick()
             self.runner.tick()
             call.assert_called_once_with("cron")
-            self.assertEqual(self.runner.due.hour, 18)
+            self.assertEqual(self.runner.due, before + timedelta(days=1, minutes=1))
         self.runner.configure({"enabled": False})
         self.assertIsNone(self.runner.due)
         with patch("iptv.runner.threading.Thread.start"):

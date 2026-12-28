@@ -1,6 +1,7 @@
 """One pipeline run. Cache only programme data, never STB sessions or responses."""
 
 import gzip
+import logging
 import os
 import re
 import time
@@ -16,6 +17,25 @@ from .config import EPG, M3U, Problem, now, read, save, write
 from .playlist import compare_channel_names, parse_m3u_entries, prepare
 from .provider import Provider
 
+logger = logging.getLogger(__name__)
+
+
+def private_failure(provider, exc, started, channel="", code="", day=None):
+    # Never include exception text, response bodies, URLs or session data.
+    response = getattr(exc, "response", None)
+    status = response.status_code if response is not None else provider.last_status
+    event = {
+        "time": now().isoformat(timespec="seconds"),
+        "channel": channel,
+        "code": code,
+        "day": str(day) if day else "",
+        "ms": round((time.monotonic() - started) * 1000),
+        "error": type(exc).__name__,
+        "http": status if isinstance(status, int) else None,
+    }
+    logger.warning("专网请求失败 %r", event)
+    return event
+
 
 def collect_private(
     provider, cfg, cache, days, today, targets, candidates, progress, warn
@@ -24,6 +44,8 @@ def collect_private(
     total = len(days) * len(channels)
     count = errors = hits = consecutive = restored = 0
     stopped = False
+    failures = []
+    counts = Counter()
     # Today first. Cache finished days only after a post-midnight refresh.
     for day in days:
         path = cache / f"{day}.json"
@@ -35,6 +57,7 @@ def collect_private(
             if record.get("final") or stopped:
                 hits += bool(record)
             else:
+                started = time.monotonic()
                 try:
                     rows = provider.programmes(code, day)
                     slots = epg.private_slots(rows, code, day)
@@ -57,6 +80,13 @@ def collect_private(
                 ) as exc:
                     consecutive += 1
                     errors += 1
+                    event = private_failure(provider, exc, started, key, code, day)
+                    label = event["error"]
+                    if event["http"]:
+                        label += f" · HTTP {event['http']}"
+                    counts[label] += 1
+                    if len(failures) < 50:
+                        failures.append(event)
                     if isinstance(exc, Problem) or consecutive >= 5:
                         stopped = True
                         warn("专网节目接口持续失败，剩余频道改用缓存和公网源")
@@ -78,7 +108,13 @@ def collect_private(
             path.unlink()
     if errors:
         warn(f"专网节目请求失败 {errors} 次，已尝试其他来源")
-    return {"cache_hits": hits, "restored": restored, "errors": errors}
+    return {
+        "cache_hits": hits,
+        "restored": restored,
+        "errors": errors,
+        "private_failures": failures,
+        "failure_counts": dict(counts),
+    }
 
 
 def collect_public(cfg, targets, days, candidates, progress, warn):
@@ -170,7 +206,18 @@ def run(cfg, data, output, progress, warn, update):
     progress("playlist", "鉴权并读取专网频道")
     provider = Provider(cfg)
     try:
-        channels = provider.channels()
+        started = time.monotonic()
+        try:
+            channels = provider.channels()
+        except (
+            requests.RequestException,
+            Problem,
+            ValueError,
+            KeyError,
+            TypeError,
+        ) as exc:
+            update(private_failures=[private_failure(provider, exc, started)])
+            raise
         report = compare_channel_names(channels, source)
         save(data / "comparison.json", report)
         url = cfg.epg_url

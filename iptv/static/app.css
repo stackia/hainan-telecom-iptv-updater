@@ -826,6 +826,13 @@ dialog .sectionTitle {
 #body table {
   white-space: normal;
 }
+#body .failures {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.failures small {
+  color: var(--muted);
+}
 #body td,
 #body th {
   padding: 10px;

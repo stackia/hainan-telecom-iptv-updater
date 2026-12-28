@@ -362,6 +362,30 @@ function overview() {
       )
       .join("") || empty(7, "暂无记录，首次运行完成后会显示在这里。");
 }
+function privateLog(r) {
+  const events = r.private_failures;
+  if (!events?.length)
+    return r.errors && !events
+      ? "<p>此记录仅有专网失败次数，未保存异常明细。</p>"
+      : "";
+  const counts = Object.entries(r.failure_counts || {})
+    .map(([label, count]) => esc(label) + " × " + fmt(count))
+    .join("　");
+  const rows = events.map((e) => {
+    const channel = e.day
+      ? `${esc(e.channel)}<br><small>${esc(e.code)} · ${esc(e.day)}</small>`
+      : "鉴权与频道列表";
+    return `<tr><td>${esc(e.time.slice(11, 19))}</td><td>${channel}</td>
+      <td>${esc(e.error)}${e.http ? "<br>HTTP " + esc(e.http) : ""}</td>
+      <td>${fmt(e.ms)} ms</td></tr>`;
+  });
+  return `<h3>专网异常 · ${fmt(r.errors || events.length)} 次</h3>
+    ${counts ? "<p>" + counts + "</p>" : ""}
+    ${r.errors > events.length ? "<p>仅展示前 " + events.length + " 条</p>" : ""}
+    <div class="scroll"><table class="failures"><thead><tr>
+    <th>北京时间</th><th>频道 / 节目日期</th><th>异常 / HTTP</th><th>耗时</th>
+    </tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
 $("history").onclick = (e) => {
   const btn = e.target.closest("[data-index]");
   if (!btn) return;
@@ -380,7 +404,7 @@ $("history").onclick = (e) => {
     .join("");
   modal(
     "运行详情",
-    `<p>${dateTime(r.started)} → ${dateTime(r.finished)} · ${trigger[r.trigger]}触发</p><p>${badge(r.status)}　${esc(r.message)}</p><p>最后阶段　${steps[r.stage] || "准备"}</p><p>公共 M3U　${{ github: "GitHub main", local: "本地", cache: "缓存", bundled: "镜像内置" }[r.origin] || "—"}</p>${github}<p>历史缓存　${fmt(r.cache_hits)} 组 · 补回 ${fmt(r.restored)} 条</p><p>发布结果　${pubLabel(r)}</p>${r.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}`,
+    `<p>${dateTime(r.started)} → ${dateTime(r.finished)} · ${trigger[r.trigger]}触发</p><p>${badge(r.status)}　${esc(r.message)}</p><p>最后阶段　${steps[r.stage] || "准备"}</p><p>公共 M3U　${{ github: "GitHub main", local: "本地", cache: "缓存", bundled: "镜像内置" }[r.origin] || "—"}</p>${github}<p>历史缓存　${fmt(r.cache_hits)} 组 · 补回 ${fmt(r.restored)} 条</p><p>发布结果　${pubLabel(r)}</p>${r.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}${privateLog(r)}`,
   );
 };
 function showChart() {

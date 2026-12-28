@@ -36,6 +36,7 @@ def parse_channels(html):
 class Provider:
     def __init__(self, cfg):
         self.cfg = cfg
+        self.last_status = None
         self.session = requests.Session()
         self.session.trust_env = False
         self.session.headers["User-Agent"] = UA
@@ -45,9 +46,11 @@ class Provider:
             raise Problem("鉴权跳转地址不属于配置的 IPTV 服务")
         if self.cfg.proxy:
             url = f"{self.cfg.proxy.rstrip('/')}/http/{url[7:]}"
+        self.last_status = None
         response = self.session.request(
             method, url, timeout=(5, 12), allow_redirects=False, **kwargs
         )
+        self.last_status = response.status_code
         response.raise_for_status()
         return response
 

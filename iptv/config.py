@@ -75,7 +75,7 @@ class Settings:
     future: int = 2
     delay_ms: int = 250
     enabled: bool = True
-    cron: str = "45 6,18 * * *"
+    cron: str = "45 6 * * *"
     publish: bool = False
     authenticator: str = field(default="", repr=False)
     password: str = field(default="", repr=False)
@@ -157,7 +157,7 @@ class Settings:
                 raise ValueError()
             self.next_time(now())
         except (KeyError, OverflowError, ValueError):
-            raise Problem("无效的五段 Cron 表达式，如 45 6,18 * * *") from None
+            raise Problem("无效的五段 Cron 表达式，如 45 6 * * *") from None
         if self.password and not re.fullmatch("[0-9]{6}", self.password):
             raise Problem("IPTV 密码应为 6 位数字")
         if self.authenticator and (
