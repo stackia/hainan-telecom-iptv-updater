@@ -102,3 +102,7 @@ uv run ruff check .                          # 代码检查
 - [NAS 离线安装](docs/nas.md)：离线镜像包、修改密码、飞牛 fnOS、从磁盘读取专属 M3U
 - [节目单选源](docs/epg.md)：数据来源、频道匹配和评分规则
 - [台标规范](docs/logos.md)：文件命名、尺寸和更新步骤
+
+## 许可证
+
+本项目以 [GPL-2.0](LICENSE)（`GPL-2.0-only`）许可发布。`logo/` 中的频道台标除外，其版权和商标权归各权利人所有。

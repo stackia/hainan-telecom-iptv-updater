@@ -3,6 +3,7 @@ name = "hainan-telecom-iptv-updater"
 version = "1.0.0"
 description = "Hainan Telecom IPTV playlist, replay and XMLTV pipeline"
 readme = "README.md"
+license = "GPL-2.0-only"
 requires-python = ">=3.12"
 dependencies = [
     "croniter>=6,<7",
