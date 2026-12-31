@@ -105,4 +105,4 @@ uv run ruff check .                          # 代码检查
 
 ## 许可证
 
-本项目以 [GPL-2.0](LICENSE)（`GPL-2.0-only`）许可发布。`logo/` 中的频道台标除外，其版权和商标权归各权利人所有。
+本项目基于 [GNU General Public License v2.0](LICENSE) 或更高版本（`GPL-2.0-or-later`）开源协议发布。`logo/` 中的频道台标除外，其版权和商标权归各权利人所有。
